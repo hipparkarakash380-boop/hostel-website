@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Student Login - Dr. Babasaheb Ambedkar Government Boys Hostel"
+    >
+
+    <title>
+        Student Login | Dr. Babasaheb Ambedkar Government Boys Hostel
+    </title>
+
+    <!-- =====================================================
+         STUDENT LOGIN CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="student-login.css?v=5"
+    >
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         PAGE WRAPPER
+    ====================================================== -->
+
+    <div class="student-login-page">
+
+
+        <!-- =================================================
+             BACKGROUND DECORATIONS
+        ================================================== -->
+
+        <div class="login-bg-shape login-bg-shape-one"></div>
+
+        <div class="login-bg-shape login-bg-shape-two"></div>
+
+        <div class="login-bg-shape login-bg-shape-three"></div>
+
+
+        <!-- =================================================
+             MAIN LOGIN AREA
+        ================================================== -->
+
+        <main class="student-login-main">
+
+
+            <!-- =============================================
+                 LEFT INFORMATION PANEL
+            ============================================== -->
+
+            <section class="student-login-info">
+
+                <div class="student-info-inner">
+
+
+                    <!-- LOGO -->
+
+                    <div class="student-brand">
+
+                        <div class="student-brand-icon">
+                            🏛️
+                        </div>
+
+                        <div class="student-brand-text">
+
+                            <strong>
+                                DR. BABASAHEB AMBEDKAR
+                            </strong>
+
+                            <span>
+                                GOVERNMENT BOYS HOSTEL
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WELCOME -->
+
+                    <div class="student-welcome">
+
+                        <span class="student-welcome-label">
+                            🎓 STUDENT PORTAL
+                        </span>
+
+                        <h1>
+                            Welcome Back,
+                            <br>
+                            Student
+                        </h1>
+
+                        <p>
+                            Login to access your hostel application,
+                            room details, notices, complaints and
+                            other student services.
+                        </p>
+
+                    </div>
+
+
+                    <!-- FEATURES -->
+
+                    <div class="student-feature-list">
+
+
+                        <div class="student-feature-item">
+
+                            <div class="student-feature-icon">
+                                📝
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Application
+                                </strong>
+
+                                <span>
+                                    Manage your hostel application
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-feature-item">
+
+                            <div class="student-feature-icon">
+                                🏠
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Room Details
+                                </strong>
+
+                                <span>
+                                    View your allocated room information
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-feature-item">
+
+                            <div class="student-feature-icon">
+                                📢
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Hostel Notices
+                                </strong>
+
+                                <span>
+                                    Stay updated with important notices
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- SECURITY -->
+
+                    <div class="student-security-box">
+
+                        <div class="student-security-icon">
+                            🔐
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Secure Student Access
+                            </strong>
+
+                            <span>
+                                Your account information is protected.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 RIGHT LOGIN PANEL
+            ============================================== -->
+
+            <section class="student-login-card-area">
+
+                <div class="student-login-card">
+
+
+                    <!-- LOGIN HEADER -->
+
+                    <div class="student-login-header">
+
+                        <div class="student-login-icon">
+                            🎓
+                        </div>
+
+                        <span class="student-login-kicker">
+                            STUDENT ACCOUNT
+                        </span>
+
+                        <h2>
+                            Student Login
+                        </h2>
+
+                        <p>
+                            Sign in to continue to your
+                            student dashboard.
+                        </p>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         LOGIN FORM
+                    ====================================== -->
+
+                    <form
+                        id="studentLoginForm"
+                        class="student-login-form"
+                    >
+
+
+                        <!-- USERNAME / ID -->
+
+                        <div class="student-form-group">
+
+                            <label
+                                for="studentUsername"
+                            >
+                                Student ID / Username
+                            </label>
+
+                            <div class="student-input-wrapper">
+
+                                <span class="student-input-icon">
+                                    👤
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="studentUsername"
+                                    name="studentUsername"
+                                    placeholder="Enter your Student ID"
+                                    autocomplete="username"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="student-form-group">
+
+                            <div class="student-password-label">
+
+                                <label
+                                    for="studentPassword"
+                                >
+                                    Password
+                                </label>
+
+                                <a
+                                    href="#"
+                                    id="forgotPasswordBtn"
+                                >
+                                    Forgot Password?
+                                </a>
+
+                            </div>
+
+                            <div class="student-input-wrapper">
+
+                                <span class="student-input-icon">
+                                    🔒
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="studentPassword"
+                                    name="studentPassword"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="student-password-toggle"
+                                    id="studentPasswordToggle"
+                                    aria-label="Show password"
+                                >
+                                    👁️
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- REMEMBER -->
+
+                        <div class="student-login-options">
+
+                            <label class="student-remember">
+
+                                <input
+                                    type="checkbox"
+                                    id="rememberStudent"
+                                >
+
+                                <span>
+                                    Remember me
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- LOGIN BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="student-login-submit"
+                            id="studentLoginBtn"
+                        >
+
+                            <span class="student-login-btn-icon">
+                                🔐
+                            </span>
+
+                            <span>
+                                Login to Student Portal
+                            </span>
+
+                        </button>
+
+
+                        <!-- LOGIN MESSAGE -->
+
+                        <div
+                            id="studentLoginMessage"
+                            class="student-login-message"
+                            aria-live="polite"
+                        ></div>
+
+
+                    </form>
+
+
+                    <!-- =====================================
+                         DIVIDER
+                    ====================================== -->
+
+                    <div class="student-login-divider">
+
+                        <span></span>
+
+                        <strong>
+                            OR
+                        </strong>
+
+                        <span></span>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         BACK TO PORTAL
+                    ====================================== -->
+
+                    <a
+                        href="student.html"
+                        class="back-to-student-portal"
+                    >
+
+                        <span>
+                            ←
+                        </span>
+
+                        Back to Student Portal
+
+                    </a>
+
+
+                    <!-- =====================================
+                         HELP
+                    ====================================== -->
+
+                    <div class="student-login-help">
+
+                        <span>
+                            ❓
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Need Help?
+                            </strong>
+
+                            <small>
+                                Contact the hostel administration
+                                for login assistance.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="student-login-footer">
+
+            <span>
+                © 2026 Dr. Babasaheb Ambedkar Government Boys Hostel
+            </span>
+
+            <span>
+                Student Portal • Secure Access
+            </span>
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         STUDENT LOGIN JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="student-login.js?v=5"
+        defer
+    ></script>
+
+</body>
+</html>

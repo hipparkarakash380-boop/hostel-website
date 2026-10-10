@@ -1,0 +1,1176 @@
+/* =========================================================
+   DR. BABASAHEB AMBEDKAR GOVERNMENT BOYS HOSTEL
+   HOSTEL ADMISSION APPLICATION - PREMIUM DESIGN
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(56,189,248,.18), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(99,102,241,.16), transparent 30%),
+        linear-gradient(135deg, #eef6ff 0%, #f5f3ff 48%, #ecfeff 100%);
+    color: #172033;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   MAIN APPLICATION PAGE
+========================================================= */
+
+.application-page,
+.student-application-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 20px 60px;
+}
+
+
+/* =========================================================
+   TOP HOSTEL NAME
+========================================================= */
+
+.application-page > .hostel-header,
+.student-application-page > .hostel-header,
+.application-header {
+    width: min(1180px, 94%);
+    margin: 0 auto 18px;
+    padding: 14px 24px;
+
+    background: linear-gradient(
+        135deg,
+        #172554 0%,
+        #1e3a8a 38%,
+        #155e75 72%,
+        #115e59 100%
+    );
+
+    border: 1px solid rgba(125,211,252,.65);
+    border-radius: 18px;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 16px 35px rgba(15,23,42,.18),
+        0 5px 14px rgba(37,99,235,.12),
+        inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+
+/* =========================================================
+   PAGE TITLE AREA
+========================================================= */
+
+.application-page h1,
+.student-application-page h1 {
+    width: min(1180px, 94%);
+    margin: 18px auto 8px;
+
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+
+    background: linear-gradient(
+        90deg,
+        #1d4ed8,
+        #4f46e5,
+        #0891b2,
+        #059669
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    letter-spacing: -.5px;
+}
+
+.application-page > p,
+.student-application-page > p {
+    width: min(1180px, 94%);
+    margin: 0 auto 28px;
+
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORM CONTAINER
+========================================================= */
+
+#hostelAdmissionForm,
+.hostel-admission-form,
+.application-form {
+    width: min(1180px, 94%);
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   FORM SECTIONS
+========================================================= */
+
+.application-form-section {
+    position: relative;
+
+    margin: 0 auto 28px;
+    padding: 28px 30px 32px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbeafe;
+    border-radius: 28px;
+
+    box-shadow:
+        0 18px 42px rgba(15,23,42,.13),
+        0 5px 16px rgba(37,99,235,.08),
+        inset 0 1px 0 rgba(255,255,255,.95);
+
+    overflow: hidden;
+}
+
+.application-form-section::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #4f46e5,
+        #06b6d4,
+        #10b981
+    );
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.application-form-section h2 {
+    margin: 0 0 24px;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    color: #172554;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* Personal */
+.application-form-section:nth-child(1) h2 {
+    color: #2563eb;
+}
+
+
+/* Educational */
+.application-form-section:nth-child(2) h2 {
+    color: #d97706;
+}
+
+
+/* Application */
+.application-form-section:nth-child(3) h2 {
+    color: #059669;
+}
+
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.application-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.application-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.application-form-group.full-width,
+.application-form-group.span-2 {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.application-form-group label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 750;
+
+    color: #334155;
+
+    letter-spacing: .1px;
+}
+
+.application-form-group label::first-letter {
+    color: inherit;
+}
+
+
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+========================================================= */
+
+.application-form-group input,
+.application-form-group select,
+.application-form-group textarea {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 15px;
+
+    border: 1.5px solid #cbd5e1;
+    border-radius: 15px;
+
+    outline: none;
+
+    background: linear-gradient(
+        145deg,
+        #f8fbff,
+        #eef4ff
+    );
+
+    color: #172033;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow:
+        0 6px 14px rgba(15,23,42,.08),
+        inset 0 1px 2px rgba(255,255,255,.9);
+
+    transition:
+        border-color .22s ease,
+        box-shadow .22s ease,
+        transform .22s ease,
+        background .22s ease;
+}
+
+
+/* Textarea */
+
+.application-form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.application-form-group input::placeholder,
+.application-form-group textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.application-form-group input:focus,
+.application-form-group select:focus,
+.application-form-group textarea:focus {
+    border-color: #38bdf8;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(56,189,248,.13),
+        0 10px 22px rgba(37,99,235,.12);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   DATE / NUMBER / EMAIL / TEL
+========================================================= */
+
+.application-form-group input[type="date"],
+.application-form-group input[type="number"],
+.application-form-group input[type="email"],
+.application-form-group input[type="tel"] {
+    color: #172033;
+}
+
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.application-form-group select {
+    cursor: pointer;
+    appearance: auto;
+}
+
+.application-form-group select option {
+    color: #172033;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   REQUIRED STAR
+========================================================= */
+
+.application-form-group label span,
+.application-form-group .required {
+    color: #ef4444;
+}
+
+
+/* =========================================================
+   SUBMIT AREA
+========================================================= */
+
+.application-submit-area {
+    width: min(1180px, 94%);
+    margin: 10px auto 0;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.application-form button,
+#submitApplicationBtn,
+button[type="submit"] {
+    border: none;
+    outline: none;
+
+    padding: 14px 28px;
+
+    min-height: 50px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb 0%,
+        #4f46e5 42%,
+        #0891b2 72%,
+        #059669 100%
+    );
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 14px 28px rgba(37,99,235,.25),
+        0 5px 12px rgba(8,145,178,.15),
+        inset 0 1px 0 rgba(255,255,255,.22);
+
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        filter .22s ease;
+}
+
+.application-form button:hover,
+#submitApplicationBtn:hover,
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 18px 34px rgba(37,99,235,.30),
+        0 8px 16px rgba(8,145,178,.18),
+        inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+.application-form button:active,
+#submitApplicationBtn:active,
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   APPLICATION MESSAGE
+========================================================= */
+
+#applicationMessage,
+.application-message {
+    width: min(1180px, 94%);
+    margin: 18px auto 0;
+
+    padding: 13px 17px;
+
+    border-radius: 14px;
+
+    font-size: 14px;
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   HOVER FORM CARD
+========================================================= */
+
+.application-form-section:hover {
+    box-shadow:
+        0 23px 48px rgba(15,23,42,.16),
+        0 8px 20px rgba(37,99,235,.10),
+        inset 0 1px 0 rgba(255,255,255,.98);
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .application-page,
+    .student-application-page {
+        padding: 20px 12px 45px;
+    }
+
+    .application-form-section {
+        padding: 24px 20px 26px;
+        border-radius: 23px;
+    }
+
+    .application-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .application-form-group.full-width,
+    .application-form-group.span-2 {
+        grid-column: auto;
+    }
+
+    .application-page h1,
+    .student-application-page h1 {
+        font-size: 32px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+
+    .application-page,
+    .student-application-page {
+        padding: 14px 8px 35px;
+    }
+
+    .application-form-section {
+        padding: 21px 15px 23px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    .application-form-section h2 {
+        font-size: 21px;
+        margin-bottom: 19px;
+    }
+
+    .application-form-group input,
+    .application-form-group select,
+    .application-form-group textarea {
+        min-height: 46px;
+        padding: 11px 13px;
+        border-radius: 13px;
+    }
+
+    .application-page h1,
+    .student-application-page h1 {
+        font-size: 28px;
+    }
+
+    .application-page > p,
+    .student-application-page > p {
+        font-size: 14px;
+    }
+
+    .application-form button,
+    #submitApplicationBtn,
+    button[type="submit"] {
+        width: 100%;
+    }
+
+    .application-submit-area {
+        width: 94%;
+    }
+}
+
+/* =========================================================
+   RED BOX SHADOW - ALL BOXES
+========================================================= */
+
+/* Main sections */
+.application-form-section {
+    box-shadow:
+        0 18px 42px rgba(220, 38, 38, 0.22),
+        0 6px 18px rgba(239, 68, 68, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* All input boxes */
+.application-form-group input,
+.application-form-group select,
+.application-form-group textarea {
+    box-shadow:
+        0 8px 18px rgba(220, 38, 38, 0.22),
+        0 3px 8px rgba(239, 68, 68, 0.16),
+        inset 0 1px 3px rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Input focus red glow */
+.application-form-group input:focus,
+.application-form-group select:focus,
+.application-form-group textarea:focus {
+    box-shadow:
+        0 0 0 4px rgba(239, 68, 68, 0.12),
+        0 12px 25px rgba(220, 38, 38, 0.28),
+        0 4px 10px rgba(239, 68, 68, 0.18) !important;
+}
+
+/* Header box */
+.application-header,
+.application-page > .hostel-header,
+.student-application-page > .hostel-header {
+    box-shadow:
+        0 15px 35px rgba(220, 38, 38, 0.25),
+        0 6px 15px rgba(239, 68, 68, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Submit button */
+.application-form button,
+#submitApplicationBtn,
+button[type="submit"] {
+    box-shadow:
+        0 14px 28px rgba(220, 38, 38, 0.30),
+        0 6px 14px rgba(239, 68, 68, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Submit hover */
+.application-form button:hover,
+#submitApplicationBtn:hover,
+button[type="submit"]:hover {
+    box-shadow:
+        0 20px 38px rgba(220, 38, 38, 0.36),
+        0 8px 18px rgba(239, 68, 68, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+/* =========================================================
+   APPLICATION PAGE - PREMIUM TOP HEADER
+========================================================= */
+
+/* Hostel Name */
+.application-page > .hostel-header,
+.student-application-page > .hostel-header,
+.application-header {
+    padding: 18px 28px !important;
+    border-radius: 20px !important;
+
+    background: linear-gradient(
+        135deg,
+        #172554 0%,
+        #1e3a8a 35%,
+        #0369a1 68%,
+        #0f766e 100%
+    ) !important;
+
+    border: 1px solid rgba(248,113,113,.75) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 15px 35px rgba(220,38,38,.25),
+        0 6px 18px rgba(239,68,68,.18),
+        inset 0 1px 0 rgba(255,255,255,.20) !important;
+
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: .4px !important;
+}
+
+
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.application-page h1,
+.student-application-page h1 {
+    position: relative;
+
+    margin-top: 26px !important;
+    margin-bottom: 10px !important;
+
+    font-size: clamp(34px, 4.5vw, 50px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -1px !important;
+
+    background: linear-gradient(
+        90deg,
+        #1d4ed8 0%,
+        #4f46e5 35%,
+        #0891b2 68%,
+        #059669 100%
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+
+    text-shadow: none !important;
+}
+
+
+/* Small decorative line under heading */
+.application-page h1::after,
+.student-application-page h1::after {
+    content: "";
+
+    display: block;
+
+    width: 105px;
+    height: 5px;
+
+    margin-top: 12px;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #06b6d4,
+        #10b981
+    );
+
+    box-shadow:
+        0 4px 10px rgba(37,99,235,.25),
+        0 3px 8px rgba(239,68,68,.15);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.application-page > p,
+.student-application-page > p {
+    margin-top: 14px !important;
+    margin-bottom: 30px !important;
+
+    max-width: 850px !important;
+
+    color: #475569 !important;
+
+    font-size: 16px !important;
+    font-weight: 550 !important;
+
+    line-height: 1.75 !important;
+
+    padding: 12px 18px;
+
+    background: rgba(255,255,255,.78);
+
+    border-left: 5px solid #06b6d4;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 7px 18px rgba(220,38,38,.10),
+        0 3px 8px rgba(37,99,235,.07);
+}
+
+/* =========================================================
+   PREMIUM APPLICATION HEADER - SINGLE BOX
+========================================================= */
+
+.student-application-header {
+    width: 100%;
+    margin: 0 auto 30px;
+    padding: 30px 35px !important;
+
+    background: linear-gradient(
+        135deg,
+        #172554 0%,
+        #1e3a8a 32%,
+        #0369a1 65%,
+        #0f766e 100%
+    ) !important;
+
+    border: 1px solid rgba(248, 113, 113, 0.75) !important;
+    border-radius: 30px !important;
+
+    text-align: center;
+
+    box-shadow:
+        0 22px 48px rgba(220, 38, 38, 0.28),
+        0 8px 22px rgba(239, 68, 68, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Decorative glow */
+.student-application-header::before {
+    content: "";
+
+    position: absolute;
+    width: 220px;
+    height: 220px;
+
+    top: -130px;
+    left: -80px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.10);
+    filter: blur(3px);
+}
+
+
+/* Hostel Name */
+.student-application-header > span {
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: #67e8f9 !important;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    letter-spacing: .7px;
+    line-height: 1.5;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.25);
+}
+
+
+/* Main Heading */
+.student-application-header h1 {
+    width: auto !important;
+
+    margin: 0 0 14px !important;
+
+    font-size: clamp(32px, 5vw, 48px) !important;
+    font-weight: 900 !important;
+
+    letter-spacing: -.8px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #dbeafe 30%,
+        #a5f3fc 65%,
+        #ffffff 100%
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+
+    text-shadow: none !important;
+}
+
+
+/* Description */
+.student-application-header p {
+    width: auto !important;
+
+    max-width: 850px !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+
+    color: #e0f2fe !important;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    line-height: 1.7;
+
+    box-shadow: none !important;
+}
+
+
+/* Bottom decorative line */
+.student-application-header::after {
+    content: "";
+
+    display: block;
+
+    width: 120px;
+    height: 5px;
+
+    margin: 20px auto 0;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        #38bdf8,
+        #67e8f9,
+        #34d399
+    );
+
+    box-shadow:
+        0 3px 10px rgba(56,189,248,.35);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .student-application-header {
+        padding: 24px 18px !important;
+        border-radius: 24px !important;
+    }
+
+    .student-application-header > span {
+        font-size: 15px;
+    }
+
+    .student-application-header h1 {
+        font-size: 29px !important;
+    }
+
+    .student-application-header p {
+        font-size: 14px;
+    }
+}
+
+/* =========================================================
+   NEW PREMIUM HEADER
+   ROYAL PURPLE + VIOLET + MAGENTA
+========================================================= */
+
+.student-application-header {
+    width: 100%;
+    margin: 0 auto 30px;
+    padding: 34px 38px !important;
+
+    background: linear-gradient(
+        135deg,
+        #3b0764 0%,
+        #6d28d9 35%,
+        #9333ea 65%,
+        #c026d3 100%
+    ) !important;
+
+    border: 1px solid rgba(245, 208, 254, 0.75) !important;
+    border-radius: 32px !important;
+
+    text-align: center;
+
+    box-shadow:
+        0 24px 55px rgba(88, 28, 135, 0.32),
+        0 10px 25px rgba(192, 38, 211, 0.22),
+        inset 0 1px 0 rgba(255,255,255,.25) !important;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Soft decorative glow */
+.student-application-header::before {
+    content: "";
+
+    position: absolute;
+    width: 280px;
+    height: 280px;
+
+    top: -170px;
+    left: -90px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.12);
+    filter: blur(4px);
+}
+
+
+/* Second glow */
+.student-application-header::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: -70px;
+    bottom: -110px;
+
+    border-radius: 50%;
+
+    background: rgba(244,114,182,.18);
+    filter: blur(5px);
+}
+
+
+/* =========================================================
+   HOSTEL NAME
+========================================================= */
+
+.student-application-header > span {
+    display: block;
+
+    margin-bottom: 16px;
+
+    color: #f5d0fe !important;
+
+    font-size: 18px;
+    font-weight: 850;
+
+    letter-spacing: 1px;
+    line-height: 1.5;
+
+    text-shadow:
+        0 3px 10px rgba(0,0,0,.28);
+}
+
+
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.student-application-header h1 {
+    width: auto !important;
+
+    margin: 0 0 15px !important;
+
+    font-size: clamp(34px, 5vw, 50px) !important;
+    font-weight: 900 !important;
+
+    letter-spacing: -.8px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #f5d0fe 45%,
+        #fce7f3 75%,
+        #ffffff 100%
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+
+    text-shadow: none !important;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.student-application-header p {
+    width: auto !important;
+
+    max-width: 850px !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+
+    color: #f3e8ff !important;
+
+    font-size: 16px;
+    font-weight: 550;
+
+    line-height: 1.7;
+
+    box-shadow: none !important;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   SMALL PREMIUM LINE
+========================================================= */
+
+.student-application-header h1::after {
+    content: "";
+
+    display: block;
+
+    width: 125px;
+    height: 5px;
+
+    margin: 17px auto 0;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        #f0abfc,
+        #ffffff,
+        #f9a8d4
+    );
+
+    box-shadow:
+        0 4px 12px rgba(255,255,255,.30);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .student-application-header {
+        padding: 26px 18px !important;
+        border-radius: 25px !important;
+    }
+
+    .student-application-header > span {
+        font-size: 14px;
+    }
+
+    .student-application-header h1 {
+        font-size: 29px !important;
+    }
+
+    .student-application-header p {
+        font-size: 14px;
+    }
+}
+
+/* =========================================================
+   FORM INPUTS - HOVER EFFECT
+========================================================= */
+
+.application-form-group input,
+.application-form-group select,
+.application-form-group textarea {
+    transition:
+        transform 0.30s ease,
+        box-shadow 0.30s ease !important;
+}
+
+.application-form-group input:hover,
+.application-form-group select:hover,
+.application-form-group textarea:hover {
+    transform: translateY(-4px) !important;
+
+    box-shadow:
+        0 10px 24px rgba(6, 78, 59, 0.55),
+        0 20px 45px rgba(4, 120, 87, 0.45),
+        0 0 35px rgba(6, 95, 70, 0.40),
+        0 0 70px rgba(6, 78, 59, 0.30) !important;
+}
+
+/* APPLICATION FORM CLOSE BUTTON */
+
+.application-close-button {
+    position: fixed !important;
+    top: 18px !important;
+    right: 20px !important;
+    z-index: 99999 !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: #ffffff !important;
+    color: #be123c !important;
+
+    border: 2px solid #be123c !important;
+    border-radius: 50% !important;
+
+    font-size: 30px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+
+    box-shadow: none !important;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease !important;
+}
+
+.application-close-button:hover {
+    background: #be123c !important;
+    color: #ffffff !important;
+    transform: rotate(90deg) !important;
+}

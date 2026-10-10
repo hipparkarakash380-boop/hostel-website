@@ -1,0 +1,4294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Dr. Babasaheb Ambedkar Government Boys Hostel Administration Dashboard"
+    >
+
+    <title>Hostel Administration Dashboard</title>
+
+    <link
+        rel="stylesheet"
+
+        href="admin-dashboard.css?v=10"
+    >
+</head>
+
+<body>
+
+<!-- =========================================================
+     PAGE LOADER
+========================================================= -->
+
+<div id="pageLoader" class="page-loader">
+    <div class="loader-box">
+        <div class="loader-spinner"></div>
+        <strong>Loading Dashboard</strong>
+        <span>Please wait...</span>
+    </div>
+</div>
+
+<!-- =========================================================
+     APPLICATION WRAPPER
+========================================================= -->
+
+<div id="adminApp" class="admin-app">
+
+    <!-- =====================================================
+         ADMIN SIDEBAR
+    ====================================================== -->
+
+    <aside id="adminSidebar">
+
+        <!-- BRAND -->
+        <div class="sidebar-brand">
+
+            <div class="sidebar-brand-icon">
+                🏛️
+            </div>
+
+            <div class="sidebar-brand-text">
+                <h2>Dr. Babasaheb Ambedkar</h2>
+                <p>Government Boys Hostel</p>
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN PROFILE -->
+        <div class="sidebar-profile">
+
+            <div class="admin-avatar">
+                A
+            </div>
+
+            <div class="admin-profile-info">
+
+                <span class="admin-role">
+                    ADMINISTRATOR
+                </span>
+
+                <strong id="sidebarAdminName">
+                    Hostel Admin
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN MENU -->
+        <div class="sidebar-menu-title">
+            MAIN MENU
+        </div>
+
+
+        <!-- MAIN NAVIGATION -->
+        <nav class="sidebar-nav">
+
+            <!-- DASHBOARD -->
+            <button
+                type="button"
+                id="navDashboard"
+                data-section="dashboard"
+                class="sidebar-nav-item active"
+            >
+
+                <span class="sidebar-nav-icon">
+                    📊
+                </span>
+
+                <span class="sidebar-nav-text">
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <!-- APPLICATIONS -->
+            <button
+                type="button"
+                id="navApplications"
+                data-section="applications"
+                class="sidebar-nav-item"
+            >
+
+                <span class="sidebar-nav-icon">
+                    📄
+                </span>
+
+                <span class="sidebar-nav-text">
+                    Applications
+                </span>
+
+                <span
+                    id="sidebarApplicationCount"
+                    class="sidebar-count"
+                >
+                    0
+                </span>
+
+            </button>
+
+
+            <!-- STUDENTS -->
+            <button
+                type="button"
+                id="navStudents"
+                data-section="students"
+                class="sidebar-nav-item"
+            >
+
+                <span class="sidebar-nav-icon">
+                    🎓
+                </span>
+
+                <span class="sidebar-nav-text">
+                    Admitted Students
+                </span>
+
+                <span
+                    id="sidebarStudentCount"
+                    class="sidebar-count"
+                >
+                    0
+                </span>
+
+            </button>
+
+
+            <!-- ROOMS -->
+            <button
+                type="button"
+                id="navRooms"
+                data-section="rooms"
+                class="sidebar-nav-item"
+            >
+
+                <span class="sidebar-nav-icon">
+                    🏠
+                </span>
+
+                <span class="sidebar-nav-text">
+                    Rooms
+                </span>
+
+            </button>
+
+
+            <!-- COMPLAINTS -->
+            <button
+                type="button"
+                id="navComplaints"
+                data-section="complaints"
+                class="sidebar-nav-item"
+            >
+
+                <span class="sidebar-nav-icon">
+                    ⚠️
+                </span>
+
+                <span class="sidebar-nav-text">
+                    Complaints
+                </span>
+
+                <span
+                    id="sidebarComplaintCount"
+                    class="sidebar-count"
+                >
+                    0
+                </span>
+
+            </button>
+
+
+            <!-- NOTICES -->
+           <button
+    type="button"
+    id="navNotices"
+    data-section="notices"
+    class="sidebar-nav-item"
+>
+
+    <span class="sidebar-nav-icon">
+        📢
+    </span>
+
+    <span class="sidebar-nav-text">
+        Notices
+    </span>
+
+</button>
+
+<!-- STUDENT DOCUMENTS -->
+<button
+    type="button"
+    id="navStudentDocuments"
+    data-section="student-documents"
+    class="sidebar-nav-item"
+>
+
+    <span class="sidebar-nav-icon">
+        📂
+    </span>
+
+    <span class="sidebar-nav-text">
+        Student Documents
+    </span>
+
+    <span
+        id="sidebarDocumentCount"
+        class="sidebar-count"
+    >
+        0
+    </span>
+
+</button>
+
+        </nav>
+
+
+        <!-- MANAGEMENT -->
+        <div class="sidebar-menu-title management-title">
+            MANAGEMENT
+        </div>
+
+
+        <!-- MANAGEMENT NAVIGATION -->
+        <nav class="sidebar-nav">
+
+            <!-- REPORTS -->
+           <button
+    type="button"
+    id="navReports"
+    data-section="reports"
+    class="sidebar-nav-item"
+>
+
+    <span class="sidebar-nav-icon">
+        📈
+    </span>
+
+    <span class="sidebar-nav-text">
+        Reports
+    </span>
+
+</button>
+        </nav>
+
+
+        <!-- FLEX SPACE -->
+        <div class="sidebar-spacer"></div>
+
+
+        <!-- SECURITY -->
+        <div class="sidebar-security">
+
+            <div class="security-icon">
+                🔐
+            </div>
+
+            <div class="security-content">
+
+                <strong>
+                    Secure Access
+                </strong>
+
+                <span>
+                    Admin session protected
+                </span>
+
+            </div>
+
+            <div class="security-check">
+                ✓
+            </div>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+        <button
+            type="button"
+            id="logoutBtn"
+            class="sidebar-logout"
+        >
+
+            <span class="logout-icon">
+                🚪
+            </span>
+
+            <span>
+                Logout
+            </span>
+
+            <span class="logout-arrow">
+                →
+            </span>
+
+        </button>
+
+
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+
+            <strong>
+                Shasakiye Vasati Ghar
+            </strong>
+
+            <span>
+                Government Hostel Administration
+            </span>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN AREA
+    ====================================================== -->
+
+    <div class="admin-main">
+
+<!-- =================================================
+     PREMIUM TOP HEADER
+================================================= -->
+
+<header class="topbar">
+
+    <!-- LEFT SIDE -->
+    <div class="topbar-left">
+
+        <!-- MENU BUTTON -->
+        <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Open menu"
+        >
+            ☰
+        </button>
+
+
+        <!-- HOSTEL BRAND -->
+        <div class="premium-hostel-logo">
+
+            <div class="premium-logo-icon">
+                🏛️
+            </div>
+
+            <div class="premium-logo-text">
+
+                <strong>
+                    DR. BABASAHEB AMBEDKAR
+                </strong>
+
+                <span>
+                    GOVERNMENT BOYS HOSTEL
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="topbar-right">
+
+        <!-- DATE -->
+        <div
+            id="currentDate"
+            class="topbar-date"
+        >
+            TODAY
+        </div>
+
+
+        <!-- ADMIN -->
+        <div class="topbar-admin">
+
+            <div class="topbar-admin-avatar">
+                A
+            </div>
+
+            <div class="topbar-admin-info">
+
+                <span>
+                    SIGNED IN AS
+                </span>
+
+                <strong id="topbarAdminName">
+                    Hostel Admin
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+       
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="main-content">
+
+<!-- =========================================================
+     PREMIUM DASHBOARD SECTION
+========================================================= -->
+
+<section
+    id="sectionDashboard"
+    class="dashboard-section admin-section active"
+>
+
+    <!-- ================= SECTION HEADER ================= -->
+
+    <div class="dashboard-main-heading">
+
+        <div class="dashboard-heading-left">
+
+            <span class="dashboard-kicker">
+                🏛️ HOSTEL ADMINISTRATION
+            </span>
+
+            <h1>
+                Dashboard
+            </h1>
+
+            <p>
+                Manage hostel students, applications, rooms,
+                complaints and daily activities.
+            </p>
+
+        </div>
+
+        <div class="dashboard-heading-right">
+
+            <div class="dashboard-date-box">
+                <span class="date-icon">📅</span>
+
+                <div>
+                    <small>TODAY</small>
+                    <strong id="currentDate">
+                        Loading...
+                    </strong>
+                </div>
+            </div>
+
+            <div class="admin-status-box">
+                <span class="status-dot"></span>
+
+                <div>
+                    <small>SIGNED IN AS</small>
+                    <strong>Hostel Admin</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= WELCOME HERO ================= -->
+
+    <div class="dashboard-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-small-title">
+                ✨ WELCOME BACK
+            </span>
+
+            <h2>
+                Welcome to Hostel Administration
+                <span>👋</span>
+            </h2>
+
+            <p>
+                Manage applications, admitted students,
+                rooms and hostel activities from one
+                secure administration panel.
+            </p>
+
+            <div class="hero-tags">
+
+                <span>
+                    🏛️ Government Hostel
+                </span>
+
+                <span>
+                    🔐 Secure Administration
+                </span>
+
+                <span>
+                    📊 Centralized Management
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="hero-building">
+
+            <div class="hero-circle hero-circle-one"></div>
+            <div class="hero-circle hero-circle-two"></div>
+
+            <div class="hero-icon">
+                🏛️
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="dashboard-section-title">
+
+        <div>
+            <span>📊 HOSTEL OVERVIEW</span>
+            <h2>Today's Statistics</h2>
+        </div>
+
+        <small>
+            Live hostel records
+        </small>
+
+    </div>
+
+
+    <div class="dashboard-statistics">
+
+
+        <!-- STUDENTS -->
+
+        <div class="dashboard-stat-card students-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    🎓
+                </div>
+
+                <span class="stat-label">
+                    STUDENTS
+                </span>
+
+            </div>
+
+            <strong id="dashboardStudentCount">
+                0
+            </strong>
+
+            <p>
+                Admitted students
+            </p>
+
+            <div class="stat-bottom">
+                <span>Current records</span>
+                <b>→</b>
+            </div>
+
+        </div>
+
+
+        <!-- APPLICATIONS -->
+
+        <div class="dashboard-stat-card applications-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    📄
+                </div>
+
+                <span class="stat-label">
+                    APPLICATIONS
+                </span>
+
+            </div>
+
+            <strong id="dashboardApplicationCount">
+                0
+            </strong>
+
+            <p>
+                Hostel applications
+            </p>
+
+            <div class="stat-bottom">
+                <span>Received requests</span>
+                <b>→</b>
+            </div>
+
+        </div>
+
+
+        <!-- ROOMS -->
+
+        <div class="dashboard-stat-card rooms-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    🏠
+                </div>
+
+                <span class="stat-label">
+                    TOTAL ROOMS
+                </span>
+
+            </div>
+
+            <strong id="dashboardRoomCount">
+                0
+            </strong>
+
+            <p>
+                Registered hostel rooms
+            </p>
+
+            <div class="stat-bottom">
+                <span>Room management</span>
+                <b>→</b>
+            </div>
+
+        </div>
+
+
+        <!-- BEDS -->
+
+        <div class="dashboard-stat-card beds-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    🛏️
+                </div>
+
+                <span class="stat-label">
+                    AVAILABLE BEDS
+                </span>
+
+            </div>
+
+            <strong id="dashboardAvailableBeds">
+                0
+            </strong>
+
+            <p>
+                Current availability
+            </p>
+
+            <div class="stat-bottom">
+                <span>Bed availability</span>
+                <b>→</b>
+            </div>
+
+        </div>
+
+
+        <!-- COMPLAINTS -->
+
+        <div class="dashboard-stat-card complaints-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon">
+                    ⚠️
+                </div>
+
+                <span class="stat-label">
+                    COMPLAINTS
+                </span>
+
+            </div>
+
+            <strong id="dashboardComplaintCount">
+                0
+            </strong>
+
+            <p>
+                Student complaints
+            </p>
+
+            <div class="stat-bottom">
+                <span>Needs attention</span>
+                <b>→</b>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= QUICK ACCESS ================= -->
+
+    <div class="dashboard-management-card">
+
+        <div class="dashboard-section-title">
+
+            <div>
+
+                <span>⚡ QUICK ACCESS</span>
+
+                <h2>
+                    Hostel Management
+                </h2>
+
+            </div>
+
+            <small>
+                Frequently used sections
+            </small>
+
+        </div>
+
+
+        <div class="dashboard-quick-grid">
+
+
+            <!-- APPLICATIONS -->
+
+            <button
+                type="button"
+                class="dashboard-quick-card quick-purple"
+                data-section-target="applications"
+            >
+
+                <div class="quick-icon">
+                    📄
+                </div>
+
+                <div class="quick-content">
+
+                    <h3>
+                        Applications
+                    </h3>
+
+                    <p>
+                        Review and manage hostel applications.
+                    </p>
+
+                    <span>
+                        Open Applications →
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            <!-- STUDENTS -->
+
+            <button
+                type="button"
+                class="dashboard-quick-card quick-blue"
+                data-section-target="students"
+            >
+
+                <div class="quick-icon">
+                    🎓
+                </div>
+
+                <div class="quick-content">
+
+                    <h3>
+                        Admitted Students
+                    </h3>
+
+                    <p>
+                        Manage current hostel student records.
+                    </p>
+
+                    <span>
+                        Open Students →
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            <!-- ROOMS -->
+
+            <button
+                type="button"
+                class="dashboard-quick-card quick-green"
+                data-section-target="rooms"
+            >
+
+                <div class="quick-icon">
+                    🏠
+                </div>
+
+                <div class="quick-content">
+
+                    <h3>
+                        Rooms
+                    </h3>
+
+                    <p>
+                        Manage rooms, beds and availability.
+                    </p>
+
+                    <span>
+                        Open Rooms →
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            <!-- COMPLAINTS -->
+
+            <button
+                type="button"
+                class="dashboard-quick-card quick-red"
+                data-section-target="complaints"
+            >
+
+                <div class="quick-icon">
+                    ⚠️
+                </div>
+
+                <div class="quick-content">
+
+                    <h3>
+                        Complaints
+                    </h3>
+
+                    <p>
+                        View and manage student complaints.
+                    </p>
+
+                    <span>
+                        Open Complaints →
+                    </span>
+
+                </div>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= RECENT APPLICATIONS ================= -->
+
+    <div class="dashboard-recent-card">
+
+        <div class="dashboard-section-title">
+
+            <div>
+
+                <span>📋 RECENT ACTIVITY</span>
+
+                <h2>
+                    Recent Applications
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="dashboard-view-all"
+                data-section-target="applications"
+            >
+                View All →
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-recent-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Application</th>
+                        <th>Student</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="dashboardRecentApplicationsBody">
+
+                    <tr>
+
+                        <td colspan="5">
+
+                            <div class="dashboard-table-empty">
+
+                                <div>
+                                    📄
+                                </div>
+
+                                <strong>
+                                    No Recent Applications
+                                </strong>
+
+                                <span>
+                                    New hostel applications will appear here.
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+            
+            <!-- =================================================
+                 APPLICATIONS SECTION
+            ================================================== -->
+
+            <section
+                id="sectionApplications"
+                class="admin-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            📄 APPLICATION MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Hostel Applications
+                        </h2>
+
+                        <p>
+                            Review and manage student hostel applications.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshApplicationsBtn"
+                        class="primary-button"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span>Total</span>
+                        <strong id="applicationTotalCount">0</strong>
+                    </div>
+
+                    <div class="summary-card pending">
+                        <span>Pending</span>
+                        <strong id="applicationPendingCount">0</strong>
+                    </div>
+
+                    <div class="summary-card review">
+                        <span>Under Review</span>
+                        <strong id="applicationReviewCount">0</strong>
+                    </div>
+
+                    <div class="summary-card approved">
+                        <span>Approved</span>
+                        <strong id="applicationApprovedCount">0</strong>
+                    </div>
+
+                    <div class="summary-card rejected">
+                        <span>Rejected</span>
+                        <strong id="applicationRejectedCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="filter-bar">
+
+                        <div class="search-box">
+
+                            <span>
+                                🔍
+                            </span>
+
+                            <input
+                                type="search"
+                                id="applicationSearch"
+                                placeholder="Search applications..."
+                            >
+
+                        </div>
+
+
+                        <select
+                            id="applicationStatusFilter"
+                            class="filter-select"
+                        >
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Under Review">
+                                Under Review
+                            </option>
+
+                            <option value="Approved">
+                                Approved
+                            </option>
+
+                            <option value="Rejected">
+                                Rejected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        ID
+                                    </th>
+
+                                    <th>
+                                        Student
+                                    </th>
+
+                                    <th>
+                                        Mobile
+                                    </th>
+
+                                    <th>
+                                        Course
+                                    </th>
+
+                                    <th>
+                                        Application Type
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                    <th>
+                                        Actions
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="applicationsTableBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="8"
+                                        class="empty-table"
+                                    >
+                                        Loading applications...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 STUDENTS SECTION
+            ================================================== -->
+
+            <section
+                id="sectionStudents"
+                class="admin-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            🎓 STUDENT MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Admitted Students
+                        </h2>
+
+                        <p>
+                            Manage students officially admitted to the hostel.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshStudentsBtn"
+                        class="primary-button"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="summary-grid students-summary">
+
+                    <div class="summary-card">
+                        <span>Total Students</span>
+                        <strong id="studentTotalCount">0</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Occupied Rooms</span>
+                        <strong id="studentOccupiedRoomCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="filter-bar">
+
+                        <div class="search-box">
+
+                            <span>
+                                🔍
+                            </span>
+
+                            <input
+                                type="search"
+                                id="studentSearch"
+                                placeholder="Search students..."
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Student
+                                    </th>
+
+                                    <th>
+                                        Mobile
+                                    </th>
+
+                                    <th>
+                                        Course
+                                    </th>
+
+                                    <th>
+                                        Year
+                                    </th>
+
+                                    <th>
+                                        Room
+                                    </th>
+
+                                    <th>
+                                        Admission Date
+                                    </th>
+
+                                    <th>
+                                        Actions
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="studentsTableBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="7"
+                                        class="empty-table"
+                                    >
+                                        Loading students...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ROOMS SECTION
+            ================================================== -->
+
+            <section
+                id="sectionRooms"
+                class="admin-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            🏠 ROOM MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Hostel Rooms
+                        </h2>
+
+                        <p>
+                            Monitor room occupancy and available beds.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshRoomsBtn"
+                        class="primary-button"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                    <button
+    type="button"
+    id="addRoomBtn"
+    class="primary-button add-room-button"
+>
+    ＋ Add Room
+</button>
+
+                </div>
+
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span>Total Rooms</span>
+                        <strong id="roomTotalCount">0</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Total Capacity</span>
+                        <strong id="roomCapacityCount">0</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Occupied Beds</span>
+                        <strong id="roomOccupiedCount">0</strong>
+                    </div>
+
+                    <div class="summary-card approved">
+                        <span>Available Beds</span>
+                        <strong id="roomAvailableCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="roomsGrid"
+                    class="rooms-grid"
+                >
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-eyebrow">
+                                ROOM DETAILS
+                            </span>
+
+                            <h3>
+                                Room Availability
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="room-search-wrapper">
+
+    <div class="room-search-box">
+
+        <span class="room-search-icon">
+            🔎
+        </span>
+
+        <input
+            type="text"
+            id="roomSearchInput"
+            placeholder="Search room number..."
+            autocomplete="off"
+        >
+
+        <button
+            type="button"
+            id="clearRoomSearchBtn"
+            class="room-search-clear"
+            hidden
+        >
+            ×
+        </button>
+
+    </div>
+
+</div>
+
+<div class="room-filter-wrapper">
+
+    <label for="roomStatusFilter">
+        🏷️ Room Status
+    </label>
+
+    <select
+        id="roomStatusFilter"
+        class="room-status-filter"
+    >
+        <option value="all">
+            🏠 All Rooms
+        </option>
+
+        <option value="available">
+            🟢 Available
+        </option>
+
+        <option value="limited">
+            🟠 Limited
+        </option>
+
+        <option value="full">
+            🔴 Full
+        </option>
+    </select>
+
+</div>
+
+                    <div class="table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Room
+                                    </th>
+
+                                    <th>
+                                        Capacity
+                                    </th>
+
+                                    <th>
+                                        Occupied
+                                    </th>
+
+                                    <th>
+                                        Available
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="roomsTableBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="5"
+                                        class="empty-table"
+                                    >
+                                        Loading rooms...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- =========================================================
+     ADD ROOM MODAL
+========================================================= -->
+
+<div
+    id="addRoomModal"
+    class="admin-modal"
+    hidden
+>
+
+    <div class="admin-modal-overlay"></div>
+
+    <div class="admin-modal-box">
+
+        <div class="admin-modal-header">
+
+            <div>
+                <span class="card-eyebrow">
+                    🏠 ROOM MANAGEMENT
+                </span>
+
+                <h3>
+                    Add New Room
+                </h3>
+
+                <p>
+                    Create a new hostel room and set its capacity.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeAddRoomModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form id="addRoomForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="addRoomNumber">
+                        Room Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="addRoomNumber"
+                        name="room_number"
+                        placeholder="Example: 109"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="addRoomCapacity">
+                        Room Capacity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="addRoomCapacity"
+                        name="capacity"
+                        placeholder="Example: 4"
+                        min="1"
+                        max="20"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="addRoomMessage"
+                class="form-message"
+                hidden
+            ></div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelAddRoomBtn"
+                    class="secondary-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveRoomBtn"
+                    class="primary-button"
+                >
+                    ＋ Add Room
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     EDIT ROOM MODAL
+========================================================= -->
+
+<div
+    id="editRoomModal"
+    class="admin-modal"
+    hidden
+>
+
+    <div class="admin-modal-overlay"></div>
+
+    <div class="admin-modal-box">
+
+        <div class="admin-modal-header">
+
+            <div>
+
+                <span class="card-eyebrow">
+                    ✏️ ROOM MANAGEMENT
+                </span>
+
+                <h3>
+                    Edit Room
+                </h3>
+
+                <p>
+                    Update room number and capacity.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeEditRoomModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="editRoomForm">
+
+            <input
+                type="hidden"
+                id="editOldRoomNumber"
+            >
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="editRoomNumber">
+                        Room Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editRoomNumber"
+                        name="room_number"
+                        placeholder="Example: 109"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="editRoomCapacity">
+                        Room Capacity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="editRoomCapacity"
+                        name="capacity"
+                        min="1"
+                        max="20"
+                        placeholder="Example: 4"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="editRoomMessage"
+                class="form-message"
+                hidden
+            ></div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelEditRoomBtn"
+                    class="secondary-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="updateRoomBtn"
+                    class="primary-button"
+                >
+                    ✓ Update Room
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 COMPLAINTS SECTION
+            ================================================== -->
+
+            <section
+                id="sectionComplaints"
+                class="admin-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            ⚠️ COMPLAINT MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Student Complaints
+                        </h2>
+
+                        <p>
+                            Review and manage hostel complaints.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshComplaintsBtn"
+                        class="primary-button"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span>Total Complaints</span>
+                        <strong id="complaintTotalCount">0</strong>
+                    </div>
+
+                    <div class="summary-card pending">
+                        <span>Pending</span>
+                        <strong id="complaintPendingCount">0</strong>
+                    </div>
+
+                    <div class="summary-card approved">
+                        <span>Resolved</span>
+                        <strong id="complaintResolvedCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="filter-bar">
+
+                        <div class="search-box">
+
+                            <span>
+                                🔍
+                            </span>
+
+                            <input
+                                type="search"
+                                id="complaintSearch"
+                                placeholder="Search complaints..."
+                            >
+
+                        </div>
+
+
+                        <select
+                            id="complaintStatusFilter"
+                            class="filter-select"
+                        >
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Resolved">
+                                Resolved
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        ID
+                                    </th>
+
+                                    <th>
+                                        Student
+                                    </th>
+
+                                    <th>
+                                        Subject
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                    <th>
+                                        Actions
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="complaintsTableBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="6"
+                                        class="empty-table"
+                                    >
+                                        Loading complaints...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+             <!-- =========================================================
+     COMPLAINT DETAILS MODAL
+========================================================= -->
+
+<div
+    id="complaintDetailsModal"
+    class="admin-modal"
+    hidden
+>
+
+    <div class="admin-modal-overlay"></div>
+
+    <div class="admin-modal-box">
+
+        <div class="admin-modal-header">
+
+            <div>
+
+                <span class="card-eyebrow">
+                    ⚠️ COMPLAINT DETAILS
+                </span>
+
+                <h3>
+                    Student Complaint
+                </h3>
+
+                <p>
+                    Review complaint information.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeComplaintDetailsModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="complaint-details-body">
+
+            <div class="complaint-detail-grid">
+
+                <div class="complaint-detail-card">
+
+                    <span>
+                        Complaint ID
+                    </span>
+
+                    <strong
+                        id="complaintDetailId"
+                    >
+                        
+                    </strong>
+
+                </div>
+
+
+                <div class="complaint-detail-card">
+
+                    <span>
+                        Student
+                    </span>
+
+                    <strong
+                        id="complaintDetailStudent"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="complaint-detail-card">
+
+                    <span>
+                        Subject
+                    </span>
+
+                    <strong
+                        id="complaintDetailSubject"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="complaint-detail-card">
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong
+                        id="complaintDetailStatus"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="complaint-message-card">
+
+                <span>
+                    📝 Complaint
+                </span>
+
+                <p
+                    id="complaintDetailMessage"
+                >
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="complaint-date-card">
+
+                <span>
+                    📅 Submitted On
+                </span>
+
+                <strong
+                    id="complaintDetailDate"
+                >
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                id="closeComplaintDetailsBtn"
+                class="secondary-button"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- =================================================
+                 NOTICES SECTION
+            ================================================== -->
+
+            <section
+                id="sectionNotices"
+                class="admin-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            📢 NOTICE MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Hostel Notices
+                        </h2>
+
+                        <p>
+                            Publish important hostel announcements.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="openNoticeModalBtn"
+                        class="primary-button"
+                    >
+                        + Create Notice
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="noticesGrid"
+                    class="notices-grid"
+                >
+
+                    <div class="empty-state">
+
+                        <div class="empty-state-icon">
+                            📢
+                        </div>
+
+                        <h3>
+                            No Notices Available
+                        </h3>
+
+                        <p>
+                            Create a notice to display announcements here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+     EDIT NOTICE MODAL
+================================================== -->
+
+<div
+    id="editNoticeModal"
+    class="notice-modal"
+>
+
+    <div class="notice-modal-overlay"></div>
+
+    <div
+        class="notice-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editNoticeModalTitle"
+    >
+
+        <div class="notice-modal-header">
+
+            <div>
+
+                <span class="section-eyebrow">
+                    ✏️ EDIT NOTICE
+                </span>
+
+                <h2 id="editNoticeModalTitle">
+                    Edit Notice
+                </h2>
+
+                <p>
+                    Update the hostel announcement.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeEditNoticeModalBtn"
+                class="notice-modal-close"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form
+            id="editNoticeForm"
+            class="notice-form"
+        >
+
+            <input
+                type="hidden"
+                id="editNoticeId"
+            >
+
+
+            <div class="form-group">
+
+                <label for="editNoticeTitle">
+                    Notice Title
+                </label>
+
+                <input
+                    type="text"
+                    id="editNoticeTitle"
+                    maxlength="200"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="editNoticeType">
+                    Notice Type
+                </label>
+
+                <select
+                    id="editNoticeType"
+                >
+
+                    <option value="General">
+                        General
+                    </option>
+
+                    <option value="Important">
+                        Important
+                    </option>
+
+                    <option value="Academic">
+                        Academic
+                    </option>
+
+                    
+<option value="Admission">
+    Admission
+</option>
+
+
+                    <option value="Maintenance">
+                        Maintenance
+                    </option>
+
+                    <option value="Event">
+                        Event
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="editNoticeMessage">
+                    Notice Message
+                </label>
+
+                <textarea
+                    id="editNoticeMessage"
+                    rows="6"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="editNoticeStatus">
+                    Status
+                </label>
+
+                <select
+                    id="editNoticeStatus"
+                >
+
+                    <option value="Published">
+                        Published
+                    </option>
+
+                    <option value="Draft">
+                        Draft
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="notice-form-actions">
+
+                <button
+                    type="button"
+                    id="cancelEditNoticeBtn"
+                    class="secondary-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="updateNoticeBtn"
+                    class="primary-button"
+                >
+                    ✏️ Update Notice
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+                    <!-- =================================================
+     CREATE NOTICE MODAL
+================================================== -->
+
+<div
+    id="noticeModal"
+    class="notice-modal"
+>
+
+    <div class="notice-modal-overlay"></div>
+
+    <div
+        class="notice-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="noticeModalTitle"
+    >
+
+        <div class="notice-modal-header">
+
+            <div>
+
+                <span class="section-eyebrow">
+                    📢 CREATE NOTICE
+                </span>
+
+                <h2 id="noticeModalTitle">
+                    Create Notice
+                </h2>
+
+                <p>
+                    Publish a new hostel announcement.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeNoticeModalBtn"
+                class="notice-modal-close"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form
+            id="noticeForm"
+            class="notice-form"
+        >
+
+            <div class="form-group">
+
+                <label for="noticeTitle">
+                    Notice Title
+                </label>
+
+                <input
+                    type="text"
+                    id="noticeTitle"
+                    maxlength="200"
+                    placeholder="Enter notice title"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="noticeType">
+                    Notice Type
+                </label>
+
+                <select
+                    id="noticeType"
+                >
+
+                    <option value="General">
+                        General
+                    </option>
+
+                    <option value="Important">
+                        Important
+                    </option>
+
+                    <option value="Academic">
+                        Academic
+                    </option>
+                    
+                    
+<option value="Admission">
+    Admission
+</option>
+
+
+                    <option value="Maintenance">
+                        Maintenance
+                    </option>
+
+                    <option value="Event">
+                        Event
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            
+            <!-- NOTICE AUDIENCE -->
+
+            <div class="form-group">
+
+                <label for="noticeAudience">
+                    Notice Audience
+                </label>
+
+                <select
+                    id="noticeAudience"
+                    required
+                >
+
+                    <option value="Public">
+                        Public Notice
+                    </option>
+
+                    <option value="Student">
+                        Student Only
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="noticeMessage">
+                    Notice Message
+                </label>
+
+                <textarea
+                    id="noticeMessage"
+                    rows="6"
+                    placeholder="Write the notice message..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="noticeStatus">
+                    Status
+                </label>
+
+                <select
+                    id="noticeStatus"
+                >
+
+                    <option value="Published">
+                        Published
+                    </option>
+
+                    <option value="Draft">
+                        Draft
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="notice-form-actions">
+
+                <button
+                    type="button"
+                    id="cancelNoticeBtn"
+                    class="secondary-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveNoticeBtn"
+                    class="primary-button"
+                >
+                    📢 Publish Notice
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+            <!-- =================================================
+                 STUDENT DOCUMENTS SECTION
+            ================================================== -->
+
+            <section
+                id="sectionStudentDocuments"
+                class="admin-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            📂 DOCUMENT VERIFICATION
+                        </span>
+
+                        <h2>
+                            Student Documents
+                        </h2>
+
+                        <p>
+                            Review, verify and manage student admission documents.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOCUMENT SUMMARY -->
+
+                <div class="document-admin-summary-grid">
+
+                    <div class="document-admin-summary-card">
+
+                        <div class="document-admin-summary-icon">
+                            📂
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Documents
+                            </span>
+
+                            <strong id="adminDocumentTotal">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-admin-summary-card">
+
+                        <div class="document-admin-summary-icon">
+                            ⏳
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Pending Review
+                            </span>
+
+                            <strong id="adminDocumentPending">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-admin-summary-card">
+
+                        <div class="document-admin-summary-icon">
+                            ✅
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Approved
+                            </span>
+
+                            <strong id="adminDocumentApproved">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-admin-summary-card">
+
+                        <div class="document-admin-summary-icon">
+                            ❌
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Rejected
+                            </span>
+
+                            <strong id="adminDocumentRejected">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOCUMENT TABLE -->
+
+                <div class="student-documents-admin-card">
+
+                    <!-- =========================================
+     STUDENT DOCUMENT SEARCH
+========================================= -->
+
+<div class="student-documents-admin-search">
+
+    <div class="student-documents-search-icon">
+        🔍
+    </div>
+
+    <input
+        type="text"
+        id="adminDocumentStudentSearch"
+        placeholder="Search student by name..."
+        autocomplete="off"
+    >
+
+    <button
+        type="button"
+        id="clearAdminDocumentSearchBtn"
+        class="clear-admin-document-search"
+        title="Clear Search"
+    >
+        ✕
+    </button>
+
+</div>
+
+                    <div class="student-documents-admin-header">
+
+                        <div>
+
+                            <h3>
+                                Document Verification
+                            </h3>
+
+                            <p>
+                                Review uploaded documents submitted by students.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="admin-refresh-documents-btn"
+                            id="refreshAdminDocumentsBtn"
+                        >
+                            🔄 Refresh
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="student-documents-admin-table-wrap"
+                    >
+
+                        <table
+                            class="student-documents-admin-table"
+                        >
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Student
+                                    </th>
+
+                                    <th>
+                                        Document
+                                    </th>
+
+                                    <th>
+                                        File
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="adminDocumentsTableBody"
+                            >
+
+                                <tr>
+
+                                    <td
+                                        colspan="5"
+                                        class="admin-documents-loading"
+                                    >
+                                        Loading student documents...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 REPORTS SECTION
+            ================================================== -->
+
+            <section
+                id="sectionReports"
+                class="admin-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            📈 MANAGEMENT REPORTS
+                        </span>
+
+                        <h2>
+                            Hostel Reports
+                        </h2>
+
+                        <p>
+                            Overview of important hostel statistics.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-grid">
+
+                    <div class="report-card">
+                        <span>Admitted Students</span>
+                        <strong id="reportStudentCount">0</strong>
+                        <small>Current records</small>
+                    </div>
+
+                    <div class="report-card">
+                        <span>Total Applications</span>
+                        <strong id="reportApplicationCount">0</strong>
+                        <small>Received applications</small>
+                    </div>
+
+                    <div class="report-card">
+                        <span>Total Rooms</span>
+                        <strong id="reportRoomCount">0</strong>
+                        <small>Registered rooms</small>
+                    </div>
+
+                    <div class="report-card">
+                        <span>Available Beds</span>
+                        <strong id="reportAvailableBeds">0</strong>
+                        <small>Current availability</small>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-eyebrow">
+                                APPLICATION OVERVIEW
+                            </span>
+
+                            <h3>
+                                Application Status
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-status-grid">
+
+                        <div class="report-status pending">
+                            <span>Pending</span>
+                            <strong id="reportPendingApplications">
+                                0
+                            </strong>
+                        </div>
+
+                        <div class="report-status review">
+                            <span>Under Review</span>
+                            <strong id="reportReviewApplications">
+                                0
+                            </strong>
+                        </div>
+
+                        <div class="report-status approved">
+                            <span>Approved</span>
+                            <strong id="reportApprovedApplications">
+                                0
+                            </strong>
+                        </div>
+
+                        <div class="report-status rejected">
+                            <span>Rejected</span>
+                            <strong id="reportRejectedApplications">
+                                0
+                            </strong>
+                        </div>
+
+                        <div class="report-status admitted">
+    <span>Admitted</span>
+    <strong id="reportAdmittedApplications">
+        0
+    </strong>
+</div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="admin-footer">
+
+            <strong>
+                Dr. Babasaheb Ambedkar Government Boys Hostel
+            </strong>
+
+            <span>
+                Secure Hostel Administration System
+            </span>
+
+        </footer>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     APPLICATION DETAILS MODAL
+========================================================= -->
+
+<div
+    id="applicationDetailsModal"
+    class="modal-overlay application-details-modal"
+    hidden
+>
+
+    <div
+        class="modal-card large-modal application-details-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="applicationDetailsTitle"
+    >
+
+       <!-- HEADER -->
+
+<div class="modal-header application-details-header">
+
+    <div class="application-modal-heading">
+
+        <span class="application-modal-eyebrow">
+            📋 APPLICATION DETAILS
+        </span>
+
+        <h3 id="applicationDetailsTitle">
+            Student Application
+        </h3>
+
+        <p>
+            Complete hostel admission application details
+        </p>
+
+    </div>
+
+
+    <!-- CLOSE BUTTON -->
+
+    <button
+        type="button"
+        class="modal-close application-modal-close"
+        data-close-modal="applicationDetailsModal"
+        aria-label="Close application details"
+    >
+        ×
+    </button>
+
+</div>
+
+        <!-- BODY -->
+
+        <div class="modal-body application-details-body">
+
+
+            <!-- SUMMARY -->
+
+            <div class="application-detail-summary">
+
+                <div class="application-summary-item">
+
+                    <span>
+                        Application ID
+                    </span>
+
+                    <strong
+                        id="detailApplicationId"
+                    >
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="application-summary-item">
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong
+                        id="detailApplicationStatus"
+                        class="application-detail-status"
+                    >
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="application-summary-item">
+
+                    <span>
+                        Application Type
+                    </span>
+
+                    <strong
+                        id="detailApplicationType"
+                    >
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="application-summary-item">
+
+                    <span>
+                        Application Date
+                    </span>
+
+                    <strong
+                        id="detailApplicationDate"
+                    >
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="application-detail-section">
+
+                <div class="application-detail-section-heading">
+
+                    <div class="application-detail-section-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Personal Information
+                        </h4>
+
+                        <p>
+                            Applicant personal details
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="application-detail-grid">
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Student Name
+                        </span>
+
+                        <strong
+                            id="detailStudentName"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Father's Name
+                        </span>
+
+                        <strong
+                            id="detailFatherName"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Mother's Name
+                        </span>
+
+                        <strong
+                            id="detailMotherName"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Mobile Number
+                        </span>
+
+                        <strong
+                            id="detailMobile"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Email Address
+                        </span>
+
+                        <strong
+                            id="detailEmail"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Date of Birth
+                        </span>
+
+                        <strong
+                            id="detailDateOfBirth"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Gender
+                        </span>
+
+                        <strong
+                            id="detailGender"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADDRESS -->
+
+            <div class="application-detail-section">
+
+                <div class="application-detail-section-heading">
+
+                    <div class="application-detail-section-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Address Information
+                        </h4>
+
+                        <p>
+                            Applicant residential information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="application-detail-grid">
+
+                    <div
+                        class="application-detail-field application-detail-wide"
+                    >
+
+                        <span>
+                            Address
+                        </span>
+
+                        <strong
+                            id="detailAddress"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            District
+                        </span>
+
+                        <strong
+                            id="detailDistrict"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ELIGIBILITY -->
+
+            <div class="application-detail-section">
+
+                <div class="application-detail-section-heading">
+
+                    <div class="application-detail-section-icon">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Eligibility
+                        </h4>
+
+                        <p>
+                            Category and income information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="application-detail-grid">
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Caste Category
+                        </span>
+
+                        <strong
+                            id="detailCasteCategory"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Annual Family Income
+                        </span>
+
+                        <strong
+                            id="detailAnnualIncome"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EDUCATION -->
+
+            <div class="application-detail-section">
+
+                <div class="application-detail-section-heading">
+
+                    <div class="application-detail-section-icon">
+                        🎓
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Educational Information
+                        </h4>
+
+                        <p>
+                            Academic and college details
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="application-detail-grid">
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Course
+                        </span>
+
+                        <strong
+                            id="detailCourse"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Year
+                        </span>
+
+                        <strong
+                            id="detailYear"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            College Name
+                        </span>
+
+                        <strong
+                            id="detailCollegeName"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-detail-field">
+
+                        <span>
+                            Admission Year
+                        </span>
+
+                        <strong
+                            id="detailAdmissionYear"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="application-details-footer">
+
+            <button
+                type="button"
+                class="application-details-cancel-btn"
+                data-close-modal="applicationDetailsModal"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+    
+         
+<!-- =========================================================
+     APPLICATION STATUS MODAL
+========================================================= -->
+
+<div
+    id="applicationStatusModal"
+    class="modal-overlay application-status-modal"
+    hidden
+>
+
+    <div
+        class="modal-card application-status-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="applicationStatusTitle"
+    >
+
+        <div class="application-status-header">
+
+            <div>
+
+                <span class="application-status-eyebrow">
+                    APPLICATION MANAGEMENT
+                </span>
+
+                <h3 id="applicationStatusTitle">
+                    Update Application Status
+                </h3>
+
+                <p>
+                    Review the application and update its current status.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="application-status-close"
+                data-close-status-modal
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="application-status-body">
+
+            <div class="application-status-student-box">
+
+                <div class="application-status-student-icon">
+                    👤
+                </div>
+
+                <div>
+
+                    <span>
+                        Application ID
+                    </span>
+
+                    <strong id="statusApplicationId">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="application-status-form-group">
+
+                <label for="applicationStatusSelect">
+                    Application Status
+                </label>
+
+                <select
+                    id="applicationStatusSelect"
+                >
+
+                    <option value="Pending">
+                        🟡 Pending
+                    </option>
+
+                    <option value="Under Review">
+                        🔵 Under Review
+                    </option>
+
+                    <option value="Approved">
+                        🟢 Approved
+                    </option>
+
+                    <option value="Rejected">
+                        🔴 Rejected
+                    </option>
+
+                </select>
+
+            </div>
+
+
+          <div class="application-status-form-group">
+
+    <label for="applicationStatusRemark">
+        Admin Remark
+    </label>
+
+    <select
+        id="applicationStatusRemark"
+        class="application-status-remark-select"
+    >
+        <option value="">
+            Select a remark
+        </option>
+    </select>
+
+    <textarea
+        id="applicationStatusCustomRemark"
+        class="application-status-custom-remark"
+        rows="4"
+        placeholder="Enter custom remark..."
+        style="display: none;"
+    ></textarea>
+
+</div>
+
+
+            <div
+                id="applicationStatusMessage"
+                class="application-status-message"
+                hidden
+            ></div>
+
+        </div>
+
+
+        <div class="application-status-footer">
+
+            <button
+                type="button"
+                class="application-status-cancel"
+                data-close-status-modal
+            >
+                Cancel
+            </button>
+
+       <button
+    type="button"
+    class="application-status-save"
+    id="saveApplicationStatusBtn"
+    onclick="saveApplicationStatus()"
+>
+    ✓ Save Status
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     DOCUMENTS MODAL
+========================================================= -->
+
+<div
+    id="documentsModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span>
+                    DOCUMENTS
+                </span>
+
+                <h3>
+                    Application Documents
+                </h3>
+
+                <small id="documentsModalSubtitle">
+                    Uploaded documents
+                </small>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                data-close-modal="documentsModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <div
+                id="documentsList"
+                class="documents-list"
+            >
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     ADMIT STUDENT MODAL
+========================================================= -->
+
+<div
+    id="admitStudentModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span>
+                    ADMISSION
+                </span>
+
+                <h3>
+                    Admit Student
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                data-close-modal="admitStudentModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="admitStudentForm">
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="admitApplicationId"
+                >
+
+
+                <div class="form-info-grid">
+
+                    <div>
+                        <span>Student Name</span>
+                        <strong id="admitStudentName">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Application Number</span>
+                        <strong id="admitApplicationNumber">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Mobile</span>
+                        <strong id="admitStudentMobile">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Course</span>
+                        <strong id="admitStudentCourse">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Year</span>
+                        <strong id="admitStudentYear">—</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="admitStudentRoom">
+                        Assign Room
+                    </label>
+
+                    <select
+                        id="admitStudentRoom"
+                        required
+                    >
+
+                        <option value="">
+                            Select Room
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="admitAdmissionDate">
+                        Admission Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="admitAdmissionDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div
+                    id="admitStudentMessage"
+                    class="form-message"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    data-close-modal="admitStudentModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="confirmAdmitStudentBtn"
+                    class="primary-button"
+                >
+                    ✓ Admit Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     COMPLAINT DETAILS MODAL
+========================================================= -->
+
+<div
+    id="complaintDetailsModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span>
+                    COMPLAINT
+                </span>
+
+                <h3>
+                    Complaint Details
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                data-close-modal="complaintDetailsModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <div class="detail-grid">
+
+                <div>
+                    <span>Complaint ID</span>
+                    <strong id="detailComplaintId">—</strong>
+                </div>
+
+                <div>
+                    <span>Student</span>
+                    <strong id="detailComplaintStudent">—</strong>
+                </div>
+
+                <div>
+                    <span>Subject</span>
+                    <strong id="detailComplaintSubject">—</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="detailComplaintStatus">—</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong id="detailComplaintDate">—</strong>
+                </div>
+
+            </div>
+
+
+            <div class="message-box">
+
+                <span>
+                    Complaint Message
+                </span>
+
+                <p id="detailComplaintMessage">
+                    —
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                class="secondary-button"
+                data-close-modal="complaintDetailsModal"
+            >
+                Close
+            </button>
+
+            <button
+                type="button"
+                id="resolveComplaintBtn"
+                class="primary-button"
+            >
+                ✓ Mark Resolved
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     CONFIRMATION MODAL
+========================================================= -->
+
+<div
+    id="confirmationModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div class="modal-card confirmation-card">
+
+        <div class="confirmation-icon">
+            ?
+        </div>
+
+        <h3 id="confirmationTitle">
+            Confirm Action
+        </h3>
+
+        <p id="confirmationMessage">
+            Are you sure you want to continue?
+        </p>
+
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                class="secondary-button"
+                data-close-modal="confirmationModal"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                id="confirmationProceedBtn"
+                class="danger-button"
+            >
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     APPLICATION DELETE CONFIRMATION MODAL
+========================================================= -->
+
+<div
+    id="applicationDeleteModal"
+    class="modal-overlay"
+    hidden
+>
+    <div
+        class="modal-card application-delete-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="applicationDeleteTitle"
+    >
+
+        <div class="application-delete-modal-header">
+
+            <div class="application-delete-icon">
+                ⚠️
+            </div>
+
+            <div>
+                <span class="application-delete-eyebrow">
+                    APPLICATION MANAGEMENT
+                </span>
+
+                <h3 id="applicationDeleteTitle">
+                    Delete Application
+                </h3>
+            </div>
+
+        </div>
+
+
+        <div class="application-delete-modal-body">
+
+            <p>
+                Are you sure you want to delete this application?
+            </p>
+
+            <span>
+                This action cannot be undone.
+            </span>
+
+        </div>
+
+
+        <input
+            type="hidden"
+            id="deleteApplicationId"
+        >
+
+
+        <div class="application-delete-modal-footer">
+
+            <button
+                type="button"
+                id="cancelApplicationDelete"
+                class="application-delete-cancel"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                id="confirmApplicationDelete"
+                class="application-delete-confirm"
+            >
+                🗑 Delete Application
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     STUDENT VIEW MODAL
+========================================================= -->
+
+<div
+    id="studentDetailsModal"
+    class="modal-overlay"
+    hidden
+>
+    <div
+        class="modal-card student-details-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="studentDetailsTitle"
+    >
+
+        <div class="student-details-header">
+
+            <div class="student-details-profile-icon">
+                👤
+            </div>
+
+            <div class="student-details-heading">
+
+                <span class="student-details-eyebrow">
+                    STUDENT INFORMATION
+                </span>
+
+                <h3 id="studentDetailsTitle">
+                    Student Details
+                </h3>
+
+                <p>
+                    Complete hostel student information
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="student-details-close"
+                data-close-student-details
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="student-details-body">
+
+            <div class="student-details-grid">
+
+                <div class="student-detail-item">
+                    <span>Student ID</span>
+                    <strong id="studentDetailId">—</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Full Name</span>
+                    <strong id="studentDetailName">—</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Mobile Number</span>
+                    <strong id="studentDetailMobile">—</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Course</span>
+                    <strong id="studentDetailCourse">—</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Year</span>
+                    <strong id="studentDetailYear">—</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Room Number</span>
+                    <strong id="studentDetailRoom">—</strong>
+                </div>
+
+                <div class="student-detail-item student-detail-full">
+                    <span>Admission Date</span>
+                    <strong id="studentDetailAdmissionDate">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="student-details-footer">
+
+            <button
+                type="button"
+                class="student-details-close-btn"
+                data-close-student-details
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- =========================================================
+     EDIT STUDENT MODAL
+========================================================= -->
+
+<div
+    id="studentEditModal"
+    class="modal-overlay"
+    hidden
+>
+    <div
+        class="modal-card student-edit-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="studentEditTitle"
+    >
+
+        <div class="student-edit-header">
+
+            <div class="student-edit-icon">
+                ✏️
+            </div>
+
+            <div class="student-edit-heading">
+
+                <span class="student-edit-eyebrow">
+                    STUDENT MANAGEMENT
+                </span>
+
+                <h3 id="studentEditTitle">
+                    Edit Student
+                </h3>
+
+                <p>
+                    Update student hostel information
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="student-edit-close"
+                data-close-student-edit
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="student-edit-body">
+
+            <input
+                type="hidden"
+                id="editStudentId"
+            >
+
+
+            <div class="student-edit-grid">
+
+                <div class="student-edit-field">
+
+                    <label for="editStudentName">
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editStudentName"
+                        placeholder="Enter student name"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="student-edit-field">
+
+                    <label for="editStudentMobile">
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editStudentMobile"
+                        placeholder="Enter mobile number"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="student-edit-field">
+
+                    <label for="editStudentCourse">
+                        Course
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editStudentCourse"
+                        placeholder="Enter course"
+                    >
+
+                </div>
+
+
+                <div class="student-edit-field">
+
+                    <label for="editStudentYear">
+                        Year
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editStudentYear"
+                        placeholder="Enter year"
+                    >
+
+                </div>
+
+
+                <div class="student-edit-field">
+
+                    <label for="editStudentRoom">
+                        Room Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editStudentRoom"
+                        placeholder="Enter room number"
+                    >
+
+                </div>
+
+
+                <div class="student-edit-field">
+
+                    <label for="editStudentAdmissionDate">
+                        Admission Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="editStudentAdmissionDate"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="studentEditMessage"
+                class="student-edit-message"
+                hidden
+            ></div>
+
+        </div>
+
+
+        <div class="student-edit-footer">
+
+            <button
+                type="button"
+                class="student-edit-cancel"
+                data-close-student-edit
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                id="saveStudentEditBtn"
+                class="student-edit-save"
+            >
+                ✓ Save Changes
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="admin-dashboard.js?v=10"></script>
+</body>
+</html>

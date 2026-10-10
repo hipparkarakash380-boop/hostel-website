@@ -1,0 +1,1880 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Student Dashboard - Dr. Babasaheb Ambedkar Government Boys Hostel"
+    >
+
+    <title>
+        Student Dashboard | Dr. Babasaheb Ambedkar Government Boys Hostel
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student-admin.css?v=8"
+    >
+
+</head>
+
+
+<body>
+
+<div class="student-admin-app" id="studentAdminApp">
+
+
+    <!-- =========================================
+         MOBILE OVERLAY
+    ========================================== -->
+
+    <div
+        class="student-admin-overlay"
+        id="studentAdminOverlay"
+    ></div>
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside
+        class="student-admin-sidebar"
+        id="studentAdminSidebar"
+    >
+
+        <!-- BRAND -->
+
+        <div class="student-admin-brand">
+
+            <div class="student-admin-brand-icon">
+                🏛️
+            </div>
+
+            <div class="student-admin-brand-text">
+
+                <strong>
+                    DR. BABASAHEB
+                </strong>
+
+                <span>
+                    GOVERNMENT BOYS HOSTEL
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT PROFILE MINI -->
+
+        <div class="student-sidebar-profile">
+
+            <div
+                class="student-sidebar-avatar"
+                id="sidebarStudentAvatar"
+            >
+                S
+            </div>
+
+            <div class="student-sidebar-profile-info">
+
+                <strong id="sidebarStudentName">
+                    Student
+                </strong>
+
+                <span id="sidebarStudentId">
+                    Student ID
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION TITLE -->
+
+        <div class="student-sidebar-title">
+            STUDENT PORTAL
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="student-admin-nav">
+
+
+            <button
+                type="button"
+                class="student-admin-nav-item active"
+                data-section="dashboard"
+            >
+
+                <span class="student-admin-nav-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="student-admin-nav-item"
+                data-section="profile"
+            >
+
+                <span class="student-admin-nav-icon">
+                    👤
+                </span>
+
+                <span>
+                    My Profile
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="student-admin-nav-item"
+                data-section="application"
+            >
+
+                <span class="student-admin-nav-icon">
+                    📝
+                </span>
+
+                <span>
+                    My Application
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="student-admin-nav-item"
+                data-section="room"
+            >
+
+                <span class="student-admin-nav-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Room Details
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="student-admin-nav-item"
+                data-section="documents"
+            >
+
+                <span class="student-admin-nav-icon">
+                    📄
+                </span>
+
+                <span>
+                    My Documents
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="student-admin-nav-item"
+                data-section="notices"
+            >
+
+                <span class="student-admin-nav-icon">
+                    📢
+                </span>
+
+                <span>
+                    Hostel Notices
+                </span>
+
+                <span
+                    class="student-nav-badge"
+                    id="noticeBadge"
+                >
+                    0
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="student-admin-nav-item"
+                data-section="complaints"
+            >
+
+                <span class="student-admin-nav-icon">
+                    ⚠️
+                </span>
+
+                <span>
+                    Complaints / Help
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="student-admin-sidebar-bottom">
+
+
+            <div class="student-secure-card">
+
+                <div class="student-secure-icon">
+                    🔐
+                </div>
+
+                <div>
+
+                    <strong>
+                        Secure Portal
+                    </strong>
+
+                    <span>
+                        Student account protected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="student-admin-logout"
+                id="studentAdminLogout"
+            >
+
+                <span>
+                    🚪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN AREA
+    ========================================== -->
+
+    <main class="student-admin-main">
+
+
+        <!-- =====================================
+             TOP HEADER
+        ====================================== -->
+
+        <header class="student-admin-header">
+
+
+            <div class="student-header-left">
+
+                <button
+                    type="button"
+                    class="student-mobile-menu"
+                    id="studentMobileMenu"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <span class="student-header-kicker">
+                        STUDENT PORTAL
+                    </span>
+
+                    <h1 id="studentPageTitle">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="student-header-right">
+
+
+                <div class="student-header-date">
+
+                    <span>
+                        📅
+                    </span>
+
+                    <span id="studentCurrentDate">
+                        Loading date...
+                    </span>
+
+                </div>
+
+
+                <div class="student-header-profile">
+
+                    <div
+                        class="student-header-avatar"
+                        id="headerStudentAvatar"
+                    >
+                        S
+                    </div>
+
+                    <div>
+
+                        <strong id="headerStudentName">
+                            Student
+                        </strong>
+
+                        <span>
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             PAGE CONTENT
+        ====================================== -->
+
+        <div class="student-admin-content">
+
+
+            <!-- =================================
+                 DASHBOARD
+            ================================== -->
+
+            <section
+                class="student-admin-section active"
+                id="studentSectionDashboard"
+            >
+
+
+                <div class="student-welcome-card">
+
+
+                    <div class="student-welcome-content">
+
+                        <span class="student-section-kicker">
+                            WELCOME BACK
+                        </span>
+
+                        <h2>
+                            Welcome,
+                            <span id="welcomeStudentName">
+                                Student
+                            </span>
+                            👋
+                        </h2>
+
+                        <p>
+                            Manage your hostel application,
+                            room details, documents and
+                            student services from one place.
+                        </p>
+
+                    </div>
+
+
+                    <div class="student-welcome-illustration">
+                        🎓
+                    </div>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="student-stat-grid">
+
+
+                    <div class="student-stat-card stat-blue">
+
+                        <div class="student-stat-icon">
+                            📝
+                        </div>
+
+                        <div>
+
+                            <span>
+                                APPLICATION
+                            </span>
+
+                            <strong id="dashboardApplicationStatus">
+                                Pending
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="student-stat-card stat-green">
+
+                        <div class="student-stat-icon">
+                            🏠
+                        </div>
+
+                        <div>
+
+                            <span>
+                                ROOM
+                            </span>
+
+                            <strong id="dashboardRoomNumber">
+                                Not Assigned
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="student-stat-card stat-purple">
+
+                        <div class="student-stat-icon">
+                            📄
+                        </div>
+
+                        <div>
+
+                            <span>
+                                DOCUMENTS
+                            </span>
+
+                          
+                            <strong id="dashboardDocumentCount">
+    0
+</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="student-stat-card stat-orange">
+
+                        <div class="student-stat-icon">
+                            📢
+                        </div>
+
+                        <div>
+
+                            <span>
+                                NOTICES
+                            </span>
+
+                            <strong id="dashboardNoticeCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="student-content-grid">
+
+
+                    <div class="student-panel student-quick-panel">
+
+                        <div class="student-panel-header">
+
+                            <div>
+
+                                <span>
+                                    QUICK ACCESS
+                                </span>
+
+                                <h3>
+                                    Student Services
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-quick-grid">
+
+
+                            <button
+                                type="button"
+                                class="student-quick-action action-blue"
+                                data-section="profile"
+                            >
+
+                                <span>
+                                    👤
+                                </span>
+
+                                <strong>
+                                    My Profile
+                                </strong>
+
+                                <small>
+                                    View personal details
+                                </small>
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="student-quick-action action-green"
+                                data-section="application"
+                            >
+
+                                <span>
+                                    📝
+                                </span>
+
+                                <strong>
+                                    Application
+                                </strong>
+
+                                <small>
+                                    Check application
+                                </small>
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="student-quick-action action-purple"
+                                data-section="documents"
+                            >
+
+                                <span>
+                                    📄
+                                </span>
+
+                                <strong>
+                                    Documents
+                                </strong>
+
+                                <small>
+                                    Manage documents
+                                </small>
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="student-quick-action action-orange"
+                                data-section="complaints"
+                            >
+
+                                <span>
+                                    ⚠️
+                                </span>
+
+                                <strong>
+                                    Help & Complaint
+                                </strong>
+
+                                <small>
+                                    Get assistance
+                                </small>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NOTICE PREVIEW -->
+
+                    <div class="student-panel student-notice-preview">
+
+                        <div class="student-panel-header">
+
+                            <div>
+
+                                <span>
+                                    LATEST UPDATES
+                                </span>
+
+                                <h3>
+                                    Hostel Notices
+                                </h3>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="student-text-button"
+                                data-section="notices"
+                            >
+                                View All →
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            class="student-dashboard-notices"
+                            id="dashboardNoticeList"
+                        >
+
+                            <div class="student-empty-state">
+
+                                <div>
+                                    📢
+                                </div>
+
+                                <strong>
+                                    No new notices
+                                </strong>
+
+                                <span>
+                                    New hostel notices will
+                                    appear here.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY INFORMATION -->
+
+                <div class="student-security-banner">
+
+                    <div class="student-security-banner-icon">
+                        🔐
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Your Student Account is Secure
+                        </strong>
+
+                        <span>
+                            Always logout after using the
+                            student portal on shared computers.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PROFILE
+            ================================== -->
+
+            <section
+                class="student-admin-section"
+                id="studentSectionProfile"
+            >
+
+                <div class="student-section-heading">
+
+                    <div>
+
+                        <span>
+                            STUDENT INFORMATION
+                        </span>
+
+                        <h2>
+                            My Profile
+                        </h2>
+
+                        <p>
+                            View your registered hostel
+                            and personal information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="student-profile-layout">
+
+
+                    <div class="student-profile-card">
+
+                        <div class="student-profile-cover"></div>
+
+                        <div class="student-profile-main">
+
+                            <div
+                                class="student-profile-avatar"
+                                id="profileStudentAvatar"
+                            >
+                                S
+                            </div>
+
+                            <h3 id="profileStudentName">
+                                Student
+                            </h3>
+
+                            <span id="profileStudentUsername">
+                                Student ID
+                            </span>
+
+                            <div class="student-profile-status">
+                                <span></span>
+                                Active Student
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="student-panel student-details-panel">
+
+                        <div class="student-panel-header">
+
+                            <div>
+
+                                <span>
+                                    PERSONAL DETAILS
+                                </span>
+
+                                <h3>
+                                    Account Information
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-details-grid">
+
+
+                            <div class="student-detail-item">
+
+                                <span>
+                                    Full Name
+                                </span>
+
+                                <strong id="profileFullName">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="student-detail-item">
+
+                                <span>
+                                    Student ID / Username
+                                </span>
+
+                                <strong id="profileUsername">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="student-detail-item">
+
+                                <span>
+                                    Mobile Number
+                                </span>
+
+                                <strong id="profileMobile">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="student-detail-item">
+
+                                <span>
+                                    Course
+                                </span>
+
+                                <strong id="profileCourse">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="student-detail-item">
+
+                                <span>
+                                    Year
+                                </span>
+
+                                <strong id="profileYear">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="student-detail-item">
+
+                                <span>
+                                    Admission Date
+                                </span>
+
+                                <strong id="profileAdmissionDate">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 APPLICATION
+            ================================== -->
+
+            <section
+                class="student-admin-section"
+                id="studentSectionApplication"
+            >
+
+                <div class="student-section-heading">
+
+                    <div>
+
+                        <span>
+                            HOSTEL ADMISSION
+                        </span>
+
+                        <h2>
+                            My Application
+                        </h2>
+
+                        <p>
+                            Track your hostel application
+                            and admission status.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="student-application-card">
+
+
+                    <div class="student-application-status">
+
+                        <div class="student-status-icon">
+                            📝
+                        </div>
+
+                        <div>
+
+                            <span>
+                                CURRENT STATUS
+                            </span>
+
+                            <h3 id="applicationStatus">
+                                Pending
+                            </h3>
+
+                            <p id="applicationStatusMessage">
+                                Your application status
+                                will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="student-application-timeline">
+
+                        <div class="student-timeline-item completed">
+
+                            <div class="student-timeline-dot">
+                                ✓
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Application Submitted
+                                </strong>
+
+                                <span>
+                                    Your application has been
+                                    received by the hostel.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-timeline-item">
+
+                            <div class="student-timeline-dot">
+                                2
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Application Verification
+                                </strong>
+
+                                <span>
+                                    Documents and application
+                                    details are being verified.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-timeline-item">
+
+                            <div class="student-timeline-dot">
+                                3
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Admission Decision
+                                </strong>
+
+                                <span>
+                                    Final admission status will
+                                    be updated here.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-timeline-item">
+
+                            <div class="student-timeline-dot">
+                                4
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Room Allocation
+                                </strong>
+
+                                <span>
+                                    Your room information will
+                                    appear after admission.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ROOM
+            ================================== -->
+
+            <section
+                class="student-admin-section"
+                id="studentSectionRoom"
+            >
+
+                <div class="student-section-heading">
+
+                    <div>
+
+                        <span>
+                            HOSTEL ACCOMMODATION
+                        </span>
+
+                        <h2>
+                            Room Details
+                        </h2>
+
+                        <p>
+                            View your hostel room allocation
+                            and accommodation information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="student-room-card">
+
+
+                    <div class="student-room-visual">
+
+                        <div class="student-room-building">
+                            🏠
+                        </div>
+
+                        <span>
+                            YOUR ALLOCATED ROOM
+                        </span>
+
+                        <strong id="roomDisplayNumber">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="student-room-details">
+
+
+                        <div class="student-room-detail">
+
+                            <span>
+                                Room Number
+                            </span>
+
+                            <strong id="roomNumber">
+                                Not Assigned
+                            </strong>
+
+                        </div>
+
+
+                        <div class="student-room-detail">
+
+                            <span>
+                                Hostel
+                            </span>
+
+                            <strong>
+                                Dr. Babasaheb Ambedkar
+                                Government Boys Hostel
+                            </strong>
+
+                        </div>
+
+
+                        <div class="student-room-detail">
+
+                            <span>
+                                Room Status
+                            </span>
+
+                            <strong
+                                class="room-status"
+                                id="roomStatus"
+                            >
+                                Pending Allocation
+                            </strong>
+
+                        </div>
+
+
+                        <div class="student-room-detail">
+
+                            <span>
+                                Admission Date
+                            </span>
+
+                            <strong id="roomAdmissionDate">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+<!-- =========================================
+     DOCUMENTS SECTION
+========================================= -->
+
+<section
+    id="studentSectionDocuments"
+    class="student-admin-section"
+>
+
+    <div class="student-section-heading">
+
+        <span class="student-section-eyebrow">
+            DOCUMENT MANAGEMENT
+        </span>
+
+        <h2>
+            My Documents
+        </h2>
+
+        <p>
+            Upload and manage your hostel admission documents.
+        </p>
+
+    </div>
+
+
+    <div class="student-document-summary">
+
+        <div class="student-document-summary-icon">
+            📁
+        </div>
+
+        <div class="student-document-info">
+            <span>Total Documents</span>
+
+            <strong id="documentTotalCount">
+                16
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div
+        class="student-documents-grid"
+        id="studentDocumentsGrid"
+    >
+        <!-- Dynamic documents will appear here -->
+    </div>
+
+
+    <div class="student-document-info-banner">
+
+        <span>
+            🔐
+        </span>
+
+        <p>
+            Documents may be verified by hostel administration
+            before final approval.
+        </p>
+
+    </div>
+
+</section>
+            
+            <!-- =================================
+                 NOTICES
+            ================================== -->
+
+            <section
+                class="student-admin-section"
+                id="studentSectionNotices"
+            >
+
+                <div class="student-section-heading">
+
+                    <div>
+
+                        <span>
+                            HOSTEL INFORMATION
+                        </span>
+
+                        <h2>
+                            Hostel Notices
+                        </h2>
+
+                        <p>
+                            Important announcements and
+                            updates from hostel administration.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="student-notices-list"
+                    id="studentNoticesList"
+                >
+
+                    <div class="student-empty-state large">
+
+                        <div>
+                            📢
+                        </div>
+
+                        <strong>
+                            No notices available
+                        </strong>
+
+                        <span>
+                            Important hostel announcements
+                            will appear here.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        <!-- =========================================================
+     COMPLAINTS / HELP SECTION
+========================================================= -->
+
+<section
+    id="studentSectionComplaints"
+    class="student-admin-section"
+    data-section="complaints"
+>
+
+    <div class="student-section-heading">
+
+        <div>
+
+            <span class="student-section-eyebrow">
+                ⚠️ HOSTEL SUPPORT
+            </span>
+
+            <h2>
+                Complaints / Help
+            </h2>
+
+            <p>
+                Submit your complaint or report a hostel issue
+                to the administration.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="student-complaint-layout">
+
+
+        <!-- =================================================
+             SUBMIT COMPLAINT
+        ================================================== -->
+
+        <div class="student-complaint-card">
+
+            <div class="student-complaint-card-header">
+
+                <div class="student-complaint-card-icon">
+                    📝
+                </div>
+
+                <div>
+
+                    <h3>
+                        Submit a Complaint
+                    </h3>
+
+                    <p>
+                        Tell the administration about your issue.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                id="studentComplaintForm"
+            >
+
+                <div class="student-form-group">
+
+                    <label for="studentComplaintSubject">
+                        Complaint Subject
+                    </label>
+
+                <select
+    id="studentComplaintSubject"
+    name="subject"
+    required
+    onchange="updateComplaintProblemOptions()"
+>
+                    
+    <option value="">-- Select Complaint Type --</option>
+
+    <option value="Room / Bed Problem">
+        🛏️ Room / Bed Problem
+    </option>
+
+    <option value="Fan / Electricity Problem">
+        🌀 Fan / Electricity Problem
+    </option>
+
+    <option value="Light Problem">
+        💡 Light Problem
+    </option>
+
+    <option value="Water Supply Problem">
+        🚿 Water Supply Problem
+    </option>
+
+    <option value="Washroom / Toilet Problem">
+        🚽 Washroom / Toilet Problem
+    </option>
+
+    <option value="Room Cleaning Problem">
+        🧹 Room Cleaning Problem
+    </option>
+
+    <option value="Garbage / Cleanliness Problem">
+        🗑️ Garbage / Cleanliness Problem
+    </option>
+
+    <option value="Food / Mess Problem">
+        🍛 Food / Mess Problem
+    </option>
+
+    <option value="Drinking Water Problem">
+        🚰 Drinking Water Problem
+    </option>
+
+    <option value="Furniture / Maintenance Problem">
+        🔧 Furniture / Maintenance Problem
+    </option>
+
+    <option value="Security Problem">
+        🔒 Security Problem
+    </option>
+
+    <option value="Wi-Fi / Internet Problem">
+        📶 Wi-Fi / Internet Problem
+    </option>
+
+    <option value="Hostel Building Problem">
+        🏢 Hostel Building Problem
+    </option>
+
+    <option value="Study Room / Library Problem">
+        📚 Study Room / Library Problem
+    </option>
+
+    <option value="Admission / Document Problem">
+        📝 Admission / Document Problem
+    </option>
+
+    <option value="Fees / Payment Problem">
+        💰 Fees / Payment Problem
+    </option>
+
+    <option value="Staff / Administration Problem">
+        👨‍💼 Staff / Administration Problem
+    </option>
+
+    <option value="Other / General Complaint">
+        ⚠️ Other / General Complaint
+    </option>
+</select>
+
+                </div>
+
+
+             <div class="student-form-group complaint-problem-group">
+
+    <label
+        for="studentComplaintDescription"
+        class="complaint-small-label"
+    >
+        Complaint Description
+    </label>
+
+    <select
+        id="studentComplaintDescription"
+        name="description"
+        required
+    >
+        <option value="">
+            -- Select Problem --
+        </option>
+
+        <option value="Bed is damaged">
+            🛏️ Bed is damaged
+        </option>
+
+        <option value="Mattress is damaged">
+            🛏️ Mattress is damaged
+        </option>
+
+        <option value="Fan is not working">
+            🌀 Fan is not working
+        </option>
+
+        <option value="Fan speed is very low">
+            🌀 Fan speed is very low
+        </option>
+
+        <option value="Light is not working">
+            💡 Light is not working
+        </option>
+
+        <option value="Switch / Socket is damaged">
+            🔌 Switch / Socket is damaged
+        </option>
+
+        <option value="Water is not coming">
+            🚿 Water is not coming
+        </option>
+
+        <option value="Water pressure is low">
+            🚿 Water pressure is low
+        </option>
+
+        <option value="Water leakage">
+            💧 Water leakage
+        </option>
+
+        <option value="Toilet is not clean">
+            🚽 Toilet is not clean
+        </option>
+
+        <option value="Flush is not working">
+            🚽 Flush is not working
+        </option>
+
+        <option value="Washroom leakage">
+            🚿 Washroom leakage
+        </option>
+
+        <option value="Room is not cleaned">
+            🧹 Room is not cleaned
+        </option>
+
+        <option value="Garbage is not collected">
+            🗑️ Garbage is not collected
+        </option>
+
+        <option value="Food quality problem">
+            🍛 Food quality problem
+        </option>
+
+        <option value="Food is not served on time">
+            🍛 Food is not served on time
+        </option>
+
+        <option value="Mess cleanliness problem">
+            🧹 Mess cleanliness problem
+        </option>
+
+        <option value="Furniture repair required">
+            🔧 Furniture repair required
+        </option>
+
+        <option value="Security concern">
+            🔒 Security concern
+        </option>
+
+        <option value="CCTV problem">
+            📹 CCTV problem
+        </option>
+
+        <option value="Wi-Fi is not working">
+            📶 Wi-Fi is not working
+        </option>
+
+        <option value="Internet speed is very slow">
+            📶 Internet speed is very slow
+        </option>
+
+        <option value="Study room is not clean">
+            📚 Study room is not clean
+        </option>
+
+        <option value="Admission related problem">
+            📝 Admission related problem
+        </option>
+
+        <option value="Document verification problem">
+            📄 Document verification problem
+        </option>
+
+        <option value="Fee payment problem">
+            💰 Fee payment problem
+        </option>
+
+        <option value="Staff assistance required">
+            👨‍💼 Staff assistance required
+        </option>
+
+        <option value="General hostel problem">
+            ⚠️ General hostel problem
+        </option>
+
+        <option value="Other issue">
+            ⚠️ Other issue
+        </option>
+    </select>
+
+    <label
+        for="studentComplaintDetails"
+        class="complaint-small-label complaint-details-label"
+    >
+        Additional Details
+        <span>(Optional)</span>
+    </label>
+
+    <textarea
+        id="studentComplaintDetails"
+        name="additional_details"
+        rows="3"
+        maxlength="500"
+        placeholder="Add more details if required..."
+    ></textarea>
+
+</div>
+
+                <button
+                    type="submit"
+                    id="studentComplaintSubmitBtn"
+                    class="student-complaint-submit-btn"
+                >
+                    📩 Submit Complaint
+                </button>
+
+
+                <div
+                    id="studentComplaintMessage"
+                    class="student-complaint-message"
+                    hidden
+                ></div>
+
+            </form>
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION CARD
+        ================================================== -->
+
+        <div class="student-complaint-info-card">
+
+            <div class="student-complaint-info-icon">
+                🛡️
+            </div>
+
+            <h3>
+                Need Help?
+            </h3>
+
+            <p>
+                Submit a clear description of your problem.
+                The hostel administration will review your
+                complaint and update its status.
+            </p>
+
+
+            <div class="student-complaint-status-info">
+
+                <div>
+                    <span class="status-dot pending"></span>
+                    <strong>Pending</strong>
+                </div>
+
+                <p>
+                    Complaint submitted and waiting for review.
+                </p>
+
+
+                <div>
+                    <span class="status-dot resolved"></span>
+                    <strong>Resolved</strong>
+                </div>
+
+                <p>
+                    Administration has resolved the complaint.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         MY COMPLAINTS
+    ================================================== -->
+
+    <div class="student-my-complaints-card">
+
+        <div class="student-complaint-card-header">
+
+            <div class="student-complaint-card-icon">
+                📋
+            </div>
+
+            <div>
+
+                <h3>
+                    My Complaints
+                </h3>
+
+                <p>
+                    Track the complaints you have submitted.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="studentComplaintsList"
+            class="student-complaints-list"
+        >
+
+            <div class="student-empty-complaints">
+                No complaints submitted yet.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     LOGOUT CONFIRMATION MODAL
+========================================== -->
+
+<div
+    class="student-modal"
+    id="studentLogoutModal"
+    aria-hidden="true"
+>
+
+    <div class="student-modal-backdrop"></div>
+
+    <div class="student-modal-card">
+
+        <div class="student-modal-icon">
+            🚪
+        </div>
+
+        <h3>
+            Logout from Student Portal?
+        </h3>
+
+        <p>
+            Are you sure you want to logout
+            from your student account?
+        </p>
+
+        <div class="student-modal-actions">
+
+            <button
+                type="button"
+                class="student-modal-cancel"
+                id="cancelStudentLogout"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="student-modal-confirm"
+                id="confirmStudentLogout"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================== -->
+
+
+<!-- =========================================
+     DOCUMENT UPLOAD MODAL
+========================================== -->
+
+<div
+    class="student-document-upload-modal"
+    id="studentDocumentUploadModal"
+    aria-hidden="true"
+>
+
+    <div
+        class="student-document-upload-backdrop"
+        id="studentDocumentUploadBackdrop"
+    ></div>
+
+    <div class="student-document-upload-card">
+
+        <button
+            type="button"
+            class="student-document-upload-close"
+            id="closeStudentDocumentUpload"
+            aria-label="Close"
+        >
+            ×
+        </button>
+
+        <div class="student-document-upload-icon">
+            📤
+        </div>
+
+        <span class="student-document-upload-eyebrow">
+            DOCUMENT UPLOAD
+        </span>
+
+        <h3 id="studentDocumentUploadTitle">
+            Upload Document
+        </h3>
+
+        <p>
+            Select your PDF, JPG or PNG document.
+            Maximum file size is 5 MB.
+        </p>
+
+          <div
+    class="student-document-select-area"
+    id="studentDocumentDropZone"
+>
+    <span>
+        📂
+    </span>
+
+    <strong>
+        Drag & Drop File Here
+    </strong>
+
+   <small>
+    Drag your file from your computer and drop it here
+</small>
+
+    <small>
+        PDF, JPG, JPEG or PNG · Max 5 MB
+    </small>
+</div>
+
+        <input
+            type="file"
+            id="studentDocumentModalFile"
+            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+            hidden
+        >
+
+        <div
+            class="student-document-selected-file"
+            id="studentDocumentSelectedFile"
+        >
+            No file selected
+        </div>
+
+        <div class="student-document-upload-modal-actions">
+
+            <button
+                type="button"
+                id="cancelStudentDocumentUpload"
+                class="student-document-upload-cancel"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                id="confirmStudentDocumentUpload"
+                class="student-document-upload-confirm"
+                disabled
+            >
+                📤 Upload Document
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="student-admin.js?v=8"
+    defer
+></script>
+
+
+</body>
+</html>
+

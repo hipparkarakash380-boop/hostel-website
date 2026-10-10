@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hostel Admin Login</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <main class="admin-login-page">
+
+        <div class="login-background-shape shape-one"></div>
+        <div class="login-background-shape shape-two"></div>
+
+        <div class="admin-login-card">
+
+            <!-- Ashoka Emblem -->
+            <div class="ashoka-emblem">
+
+                <div class="ashoka-lion">
+                    🦁
+                </div>
+
+                <div class="ashoka-wheel">
+                    ☸
+                </div>
+
+                <div class="ashoka-base">
+                    सत्यमेव जयते
+                </div>
+
+            </div>
+
+
+            <!-- Government Heading -->
+            <div class="login-heading">
+
+                <span class="login-kicker">
+                    GOVERNMENT OF MAHARASHTRA
+                </span>
+
+                <h1>
+                    Dr. Babasaheb Ambedkar
+                </h1>
+
+                <h2>
+                    Shasakiye Vasati Gruh
+                </h2>
+
+                <p>
+                    Hostel Administration Portal
+                </p>
+
+            </div>
+
+
+            <!-- Login Form -->
+            <form id="adminLoginForm">
+
+                <div class="login-form-heading">
+
+                    <span class="login-lock">
+                        🔐
+                    </span>
+
+                    <div>
+                        <h3>Admin Login</h3>
+                        <p>Authorized access only</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label for="adminUsername">
+                        Username
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+                        <input
+                            type="text"
+                            id="adminUsername"
+                            placeholder="Enter username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="adminPassword">
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            🔑
+                        </span>
+
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="login-submit-btn"
+                >
+
+                    <span>Login to Admin Panel</span>
+
+                    <span class="login-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+
+            <!-- Security Note -->
+            <div class="security-note">
+
+                <span>🛡️</span>
+
+                <div>
+                    <strong>Secure Administration</strong>
+
+                    <small>
+                        Only authorized hostel administrators can access this portal.
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="login-footer">
+
+                <span>© 2026</span>
+
+                <span>•</span>
+
+                <span>Hostel Administration</span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="admin.js"></script>
+
+
+    <script>
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const adminPassword =
+            document.getElementById("adminPassword");
+
+
+        togglePassword.addEventListener(
+            "click",
+            function () {
+
+                if (adminPassword.type === "password") {
+
+                    adminPassword.type = "text";
+
+                    togglePassword.textContent = "🙈";
+
+                } else {
+
+                    adminPassword.type = "password";
+
+                    togglePassword.textContent = "👁️";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
