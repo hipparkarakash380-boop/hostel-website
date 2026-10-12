@@ -303,6 +303,53 @@ router.post("/", async (req, res) => {
 
         }
 
+        
+       
+        // =========================================
+        // DUPLICATE APPLICATION CHECK - OPTION A
+        // =========================================
+
+        const [existingApplications] = await db.execute(
+            `
+                SELECT id
+                FROM applications
+                 
+                WHERE LOWER(
+                    TRIM(
+                        REGEXP_REPLACE(
+                            student_name,
+                            '[[:space:]]+',
+                            ' '
+                        )
+                    )
+                ) = LOWER(
+                    TRIM(
+                        REGEXP_REPLACE(
+                            ?,
+                            '[[:space:]]+',
+                            ' '
+                        )
+                    )
+                )
+                   OR mobile = ?
+
+                LIMIT 1
+            `,
+            [
+                student_name,
+                mobile
+            ]
+        );
+
+        if (existingApplications.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message:
+                    "Student name or mobile number already exists. Duplicate admission is not allowed."
+            });
+        }
+
+
 // =========================================
 // STATUS
 // =========================================

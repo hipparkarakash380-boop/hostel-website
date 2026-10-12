@@ -1716,9 +1716,27 @@ if (sidebarApplicationCount) {
            RENDER APPLICATION TABLE
         ===================================================== */
 
-        renderApplications(
-            applications
-        );
+                  setupApplicationSearch();
+
+        const searchInput =
+            document.getElementById("applicationSearch");
+
+        const statusFilter =
+            document.getElementById("applicationStatusFilter");
+
+        if (
+            searchInput &&
+            (
+                searchInput.value.trim() ||
+                statusFilter?.value
+            )
+        ) {
+            searchInput.dispatchEvent(
+                new Event("input")
+            );
+        } else {
+            renderApplications(applications);
+        }
 
 
     } catch (error) {
@@ -1737,6 +1755,51 @@ if (sidebarApplicationCount) {
     }
 
 }
+
+
+/* APPLICATION SEARCH */
+
+function setupApplicationSearch() {
+    const searchInput = document.getElementById("applicationSearch");
+    const statusFilter = document.getElementById("applicationStatusFilter");
+
+    if (!searchInput || searchInput.dataset.searchReady === "true") {
+        return;
+    }
+
+    searchInput.dataset.searchReady = "true";
+
+    function filterApplications() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const selectedStatus = statusFilter?.value || "";
+
+        const applications = state.cache.applications || [];
+
+        const filteredApplications = applications.filter(application => {
+            const searchableText = [
+                application.application_code,
+                application.id,
+                application.student_name,
+                application.mobile,
+                application.course,
+                application.application_type,
+                application.status
+            ].join(" ").toLowerCase();
+
+            const matchesSearch = searchableText.includes(searchText);
+            const matchesStatus = !selectedStatus ||
+                application.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        renderApplications(filteredApplications);
+    }
+
+    searchInput.addEventListener("input", filterApplications);
+    statusFilter?.addEventListener("change", filterApplications);
+}
+
 
 /* =========================================================
    RENDER
@@ -3583,9 +3646,19 @@ if (studentOccupiedRoomCount) {
         occupiedRooms.size;
 }
 
-        renderStudents(
-            students
-        );
+
+        setupStudentSearch();
+
+        const searchInput =
+            document.getElementById("studentSearch");
+
+        if (searchInput && searchInput.value.trim()) {
+            searchInput.dispatchEvent(
+                new Event("input")
+            );
+        } else {
+            renderStudents(students);
+        }
 
 
     } catch (error) {
@@ -3601,6 +3674,42 @@ if (studentOccupiedRoomCount) {
 
     }
 
+}
+
+
+/* =========================================================
+   STUDENT SEARCH
+========================================================= */
+
+function setupStudentSearch() {
+    const searchInput = document.getElementById("studentSearch");
+
+    if (!searchInput || searchInput.dataset.searchReady === "true") {
+        return;
+    }
+
+    searchInput.dataset.searchReady = "true";
+
+    searchInput.addEventListener("input", function () {
+        const searchText = this.value.trim().toLowerCase();
+
+        const students = state.cache.students || [];
+
+        const filteredStudents = students.filter(student => {
+            const searchableText = [
+                student.id,
+                student.full_name,
+                student.mobile,
+                student.course,
+                student.year,
+                student.room_number
+            ].join(" ").toLowerCase();
+
+            return searchableText.includes(searchText);
+        });
+
+        renderStudents(filteredStudents);
+    });
 }
 
 
@@ -5010,9 +5119,29 @@ if (complaintResolvedCount) {
 
 }
 
-        renderComplaints(
-            complaints
-        );
+      
+        setupComplaintSearch();
+
+        const searchInput =
+            document.getElementById("complaintSearch");
+
+        const statusFilter =
+            document.getElementById("complaintStatusFilter");
+
+        if (
+            searchInput &&
+            (
+                searchInput.value.trim() ||
+                statusFilter?.value
+            )
+        ) {
+            searchInput.dispatchEvent(
+                new Event("input")
+            );
+        } else {
+            renderComplaints(complaints);
+        }
+
 
 
     } catch (error) {
@@ -5028,6 +5157,71 @@ if (complaintResolvedCount) {
 
     }
 
+}
+
+
+/* =========================================================
+   COMPLAINT SEARCH
+========================================================= */
+
+function setupComplaintSearch() {
+    const searchInput =
+        document.getElementById("complaintSearch");
+
+    const statusFilter =
+        document.getElementById("complaintStatusFilter");
+
+    if (
+        !searchInput ||
+        searchInput.dataset.searchReady === "true"
+    ) {
+        return;
+    }
+
+    searchInput.dataset.searchReady = "true";
+
+    function filterComplaints() {
+        const searchText =
+            searchInput.value.trim().toLowerCase();
+
+        const selectedStatus =
+            statusFilter?.value || "";
+
+        const complaints =
+            state.cache.complaints || [];
+
+        const filteredComplaints =
+            complaints.filter(complaint => {
+                const searchableText = [
+                    complaint.id,
+                    complaint.student_name,
+                    complaint.subject,
+                    complaint.message,
+                    complaint.status
+                ].join(" ").toLowerCase();
+
+                const matchesSearch =
+                    searchableText.includes(searchText);
+
+                const matchesStatus =
+                    !selectedStatus ||
+                    complaint.status === selectedStatus;
+
+                return matchesSearch && matchesStatus;
+            });
+
+        renderComplaints(filteredComplaints);
+    }
+
+    searchInput.addEventListener(
+        "input",
+        filterComplaints
+    );
+
+    statusFilter?.addEventListener(
+        "change",
+        filterComplaints
+    );
 }
 
 

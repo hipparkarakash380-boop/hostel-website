@@ -552,6 +552,48 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    
+function updateApplicationTimeline(student) {
+
+    const submitted =
+        document.getElementById("timelineSubmitted");
+
+    const verification =
+        document.getElementById("timelineVerification");
+
+    const admission =
+        document.getElementById("timelineAdmission");
+
+    const room =
+        document.getElementById("timelineRoom");
+
+    function setTimelineStep(element, completed, number) {
+
+        if (!element) return;
+
+        element.classList.toggle("completed", completed);
+
+        const dot =
+            element.querySelector(".student-timeline-dot");
+
+        if (dot) {
+            dot.textContent = completed ? "✓" : number;
+        }
+    }
+
+    const isApproved =
+        String(student?.status || "").toLowerCase() === "active";
+
+    const hasRoom =
+        Boolean(String(student?.room_number || "").trim());
+
+    setTimelineStep(submitted, true, 1);
+    setTimelineStep(verification, isApproved, 2);
+    setTimelineStep(admission, isApproved, 3);
+    setTimelineStep(room, isApproved && hasRoom, 4);
+}
+
+
     /* =====================================================
        DATE
     ===================================================== */
@@ -700,11 +742,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        if (sectionName === "notices") {
-
+       
+if (sectionName === "notices") {
     loadStudentNotices();
-
 }
+
+if (sectionName === "complaints") {
+    loadStudentComplaints();
+}
+
 
         closeSidebar();
 
@@ -1171,6 +1217,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 studentData
             );
 
+            updateApplicationTimeline(studentData);
+
 
             console.log(
                 "LIVE STUDENT PROFILE LOADED SUCCESSFULLY"
@@ -1205,9 +1253,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 studentData
             );
 
+
             displayApplicationStatus(
                 studentData
             );
+
+            updateApplicationTimeline(studentData);
         }
     }
 }
@@ -1228,6 +1279,8 @@ document.addEventListener("DOMContentLoaded", function () {
         displayApplicationStatus(
             studentData
         );
+
+        updateApplicationTimeline(studentData);
 
     } else {
 
@@ -1500,6 +1553,7 @@ function renderStudentDocuments(
             )
             .join("");
 }
+
 
 
 /* =========================================
@@ -2357,7 +2411,8 @@ async function loadStudentComplaints() {
 
         const response =
             await fetch(
-                "http://localhost:7000/api/complaints",
+              
+                "http://localhost:7000/api/complaints/student",
                 {
                     method: "GET",
                     headers: {
@@ -3524,6 +3579,37 @@ document.addEventListener(
 
             return;
         }
+
+        
+        const allowedTypes = [
+            "application/pdf",
+            "image/jpeg",
+            "image/png"
+        ];
+
+        const allowedExtensions =
+            /\.(pdf|jpe?g|png)$/i;
+
+        if (
+            !allowedTypes.includes(file.type) ||
+            !allowedExtensions.test(file.name) ||
+            file.size > 5 * 1024 * 1024
+        ) {
+            selectedStudentDocumentFile = null;
+            input.value = "";
+
+            if (selectedFileBox) {
+                selectedFileBox.textContent =
+                    "❌ Invalid file. Use PDF, JPG or PNG up to 5 MB.";
+            }
+
+            if (confirmButton) {
+                confirmButton.disabled = true;
+            }
+
+            return;
+        }
+
 
         selectedStudentDocumentFile =
             file;

@@ -54,6 +54,57 @@ router.get(
 );
 
 
+
+/* =========================================================
+   GET LOGGED-IN STUDENT COMPLAINTS
+========================================================= */
+
+router.get(
+    "/student",
+    studentAuthMiddleware,
+    async (req, res) => {
+        try {
+            const [rows] = await pool.query(
+                `
+                SELECT
+                    id,
+                    subject,
+                    description,
+                    status,
+                    complaint_date,
+                    created_at
+                FROM complaints
+                WHERE LOWER(TRIM(student_name)) = (
+    SELECT LOWER(TRIM(full_name))
+    FROM students
+    WHERE id = ?
+    LIMIT 1
+)
+                ORDER BY id DESC
+                `,
+                [req.student.id]
+            );
+
+            res.json({
+                success: true,
+                complaints: rows
+            });
+
+        } catch (error) {
+            console.error(
+                "GET STUDENT COMPLAINTS ERROR:",
+                error
+            );
+
+            res.status(500).json({
+                success: false,
+                message: "Unable to fetch student complaints."
+            });
+        }
+    }
+);
+
+
 /* =========================================================
    CREATE COMPLAINT
 ========================================================= */
