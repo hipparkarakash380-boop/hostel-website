@@ -1,4 +1,7 @@
+
 const mysql = require("mysql2/promise");
+const fs = require("fs");
+
 require("dotenv").config();
 
 const pool = mysql.createPool({
@@ -9,7 +12,10 @@ const pool = mysql.createPool({
     port: Number(process.env.DB_PORT),
 
     ssl: process.env.DB_SSL === "true"
-        ? { rejectUnauthorized: true }
+        ? {
+            ca: fs.readFileSync("/etc/secrets/aiven-ca.pem"),
+            rejectUnauthorized: true
+        }
         : undefined,
 
     waitForConnections: true,
