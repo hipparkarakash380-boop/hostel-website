@@ -684,6 +684,29 @@ app.get(
 );
 
 /* =========================
+   DATABASE CONNECTION TEST
+========================= */
+
+app.get("/api/db-health", async (req, res) => {
+    try {
+        await db.execute("SELECT 1");
+
+        res.json({
+            success: true,
+            message: "MySQL Database Connected Successfully!"
+        });
+
+    } catch (error) {
+        console.error("Database Connection Error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Database Connection Failed"
+        });
+    }
+});
+
+/* =========================
    START SERVER
 ========================= */
 
