@@ -23,21 +23,21 @@ if (adminLoginForm) {
 
         try {
 
-            const response = await fetch(
-                "http://localhost:7000/api/admin/login",
-                {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        username: username,
-                        password: password
-                    })
-                }
-            );
+          const response = await fetch(
+    `${window.location.hostname === "localhost"
+        ? "http://localhost:7000"
+        : "https://hostel-website-m9qe.onrender.com"}/api/admin/login`,
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    }
+);
 
             const data = await response.json();
 

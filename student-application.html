@@ -659,7 +659,9 @@
 
                     const response =
                         await fetch(
-                            "http://localhost:7000/api/applications",
+                           `${["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://localhost:7000"
+    : "https://hostel-website-m9qe.onrender.com"}/api/applications`,
                             {
                                 method: "POST",
 

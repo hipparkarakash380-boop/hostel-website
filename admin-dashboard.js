@@ -10,7 +10,10 @@
    CONFIGURATION
    ========================================================= */
 
-const API_BASE_URL = "http://localhost:7000";
+const API_BASE_URL =
+    window.location.hostname === "localhost"
+        ? "http://localhost:7000"
+        : "https://hostel-website-m9qe.onrender.com";
 
 const state = {
     currentSection: "dashboard",
@@ -6138,8 +6141,9 @@ console.log(
    ========================================================= */
 
 const ADMIN_DOCUMENT_API =
-    "http://localhost:7000/api/admin/documents";
-
+    `${window.location.hostname === "localhost"
+        ? "http://localhost:7000"
+        : "https://hostel-website-m9qe.onrender.com"}/api/admin/documents`;
 
 /* =========================================================
    LOAD ADMIN STUDENT DOCUMENTS

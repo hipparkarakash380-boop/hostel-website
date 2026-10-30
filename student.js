@@ -642,7 +642,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     try {
 
-const response = await fetch("http://localhost:7000/api/notices/public");
+const response = await fetch(
+    `${["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? "http://localhost:7000"
+        : "https://hostel-website-m9qe.onrender.com"}/api/notices/public`
+);
 
         if (!response.ok) {
             throw new Error("Failed to fetch public notices");

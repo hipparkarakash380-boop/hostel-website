@@ -8,9 +8,10 @@ document.addEventListener("DOMContentLoaded", function () {
        CONFIG
     ===================================================== */
 
-    const API_BASE_URL =
-        "http://localhost:7000";
-
+   const API_BASE_URL =
+    ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? "http://localhost:7000"
+        : "https://hostel-website-m9qe.onrender.com";
 
     /* =====================================================
        GET ELEMENTS
@@ -1304,9 +1305,9 @@ if (sectionName === "complaints") {
 ========================================= */
 
 const STUDENT_DOCUMENT_API =
-    "http://localhost:7000/api/student/documents";
-
-
+    `${["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? "http://localhost:7000"
+        : "https://hostel-website-m9qe.onrender.com"}/api/student/documents`;
 /* =========================================
    DOCUMENT ICONS
 ========================================= */
@@ -2412,7 +2413,9 @@ async function loadStudentComplaints() {
         const response =
             await fetch(
               
-                "http://localhost:7000/api/complaints/student",
+               `${["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://localhost:7000"
+    : "https://hostel-website-m9qe.onrender.com"}/api/complaints/student`,
                 {
                     method: "GET",
                     headers: {
@@ -2804,7 +2807,9 @@ document.addEventListener(
 
             const studentResponse =
                 await fetch(
-                    "http://localhost:7000/api/student/profile",
+                  `${["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://localhost:7000"
+    : "https://hostel-website-m9qe.onrender.com"}/api/student/profile`,
                     {
                         method: "GET",
 
@@ -2860,7 +2865,9 @@ document.addEventListener(
 
             const response =
                 await fetch(
-                    "http://localhost:7000/api/complaints",
+                  `${["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://localhost:7000"
+    : "https://hostel-website-m9qe.onrender.com"}/api/complaints`,
                     {
                         method: "POST",
 
@@ -3011,7 +3018,9 @@ async function loadStudentNotices() {
 
         const response =
             await fetch(
-                "http://localhost:7000/api/notices/student",
+              `${["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://localhost:7000"
+    : "https://hostel-website-m9qe.onrender.com"}/api/notices/student`,
                 {
                     method: "GET",
                     headers: {
