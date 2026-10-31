@@ -32,13 +32,14 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("forgotPasswordBtn");
 
 
-    /* =========================================
-       BACKEND API
-    ========================================= */
+   /* =========================================
+   BACKEND API
+========================================= */
 
-    const API_BASE_URL =
-        "http://localhost:7000";
-
+const API_BASE_URL =
+    ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? "http://localhost:7000"
+        : "https://hostel-website-m9qe.onrender.com";
 
     /* =========================================
        PASSWORD SHOW / HIDE
