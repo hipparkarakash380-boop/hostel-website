@@ -1,7 +1,4 @@
 const express = require("express");
-const path = require("path");
-const fs = require("fs");
-
 const db = require("../config/db");
 const authMiddleware =
     require("../middleware/authMiddleware");
@@ -253,129 +250,67 @@ router.get(
     async function (req, res) {
 
         try {
+            const documentId = Number(req.params.documentId);
 
-            const documentId =
-                Number(
-                    req.params.documentId
-                );
-
-
-            if (
-                !Number.isInteger(documentId) ||
-                documentId <= 0
-            ) {
-
+            if (!Number.isInteger(documentId) || documentId <= 0) {
                 return res.status(400).json({
-
                     success: false,
-
-                    message:
-                        "Invalid document ID."
-
+                    message: "Invalid document ID."
                 });
             }
 
-
-            const [documents] =
-                await db.execute(
-                    `
-                    SELECT
-                        id,
-                        student_id,
-                        file_name,
-                        file_path
-                    FROM student_documents
-                    WHERE id = ?
-                    LIMIT 1
-                    `,
-                    [documentId]
-                );
-
-
-            if (
-                documents.length === 0
-            ) {
-
-                return res.status(404).json({
-
-                    success: false,
-
-                    message:
-                        "Document not found."
-
-                });
-            }
-
-
-            const document =
-                documents[0];
-
-
-            if (
-                !document.file_path
-            ) {
-
-                return res.status(404).json({
-
-                    success: false,
-
-                    message:
-                        "No document has been uploaded."
-
-                });
-            }
-
-
-            const safeRoot =
-                path.resolve(
-                    uploadRoot
-                );
-
-
-            const filePath =
-                path.resolve(
-                    uploadRoot,
-                    document.file_path
-                );
-
-
-          
-const relativeFilePath =
-    path.relative(
-        safeRoot,
-        filePath
-    );
-
-if (
-    relativeFilePath.startsWith("..") ||
-    path.isAbsolute(relativeFilePath)
-) {
-    return res.status(403).json({
-        success: false,
-        message: "Invalid document path."
-    });
-}
-
-            if (
-                !fs.existsSync(
-                    filePath
-                )
-            ) {
-
-                return res.status(404).json({
-
-                    success: false,
-
-                    message:
-                        "Document file not found."
-
-                });
-            }
-
-
-            return res.sendFile(
-                filePath
+            const [documents] = await db.execute(
+                `
+                SELECT
+                    id,
+                    student_id,
+                    file_name,
+                    file_path
+                FROM student_documents
+                WHERE id = ?
+                LIMIT 1
+                `,
+                [documentId]
             );
+
+            if (documents.length === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Document not found."
+                });
+            }
+
+            const document = documents[0];
+
+            if (!document.file_path) {
+                return res.status(404).json({
+                    success: false,
+                    message: "No document has been uploaded."
+                });
+            }
+
+            let fileUrl;
+
+            try {
+                fileUrl = new URL(document.file_path);
+            } catch {
+                return res.status(404).json({
+                    success: false,
+                    message: "Invalid or unavailable Cloudinary document URL."
+                });
+            }
+
+            if (
+                fileUrl.protocol !== "https:" ||
+                fileUrl.hostname !== "res.cloudinary.com"
+            ) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Invalid document storage URL."
+                });
+            }
+
+            return res.redirect(fileUrl.toString());
 
         } catch (error) {
 
@@ -385,17 +320,12 @@ if (
             );
 
             return res.status(500).json({
-
                 success: false,
-
-                message:
-                    "Server error while opening document."
-
+                message: "Server error while opening document."
             });
         }
     }
 );
-
 
 module.exports =
     router;

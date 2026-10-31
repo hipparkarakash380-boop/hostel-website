@@ -3,6 +3,13 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
+const { v2: cloudinary } = require("cloudinary");
+
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+});
 
 const db = require("../config/db");
 const studentAuthMiddleware =
@@ -46,73 +53,6 @@ const allowedExtensions = [
     ".png"
 ];
 
-/* =========================================
-   MULTER STORAGE
-========================================= */
-
-const storage =
-    multer.diskStorage({
-
-        destination: function (
-            req,
-            file,
-            cb
-        ) {
-
-            const studentId =
-                req.student.studentId;
-
-            const studentFolder =
-                path.join(
-                    uploadRoot,
-                    String(studentId)
-                );
-
-            if (
-                !fs.existsSync(
-                    studentFolder
-                )
-            ) {
-
-                fs.mkdirSync(
-                    studentFolder,
-                    {
-                        recursive: true
-                    }
-                );
-            }
-
-            cb(
-                null,
-                studentFolder
-            );
-        },
-
-        filename: function (
-            req,
-            file,
-            cb
-        ) {
-
-            const extension =
-                path.extname(
-                    file.originalname
-                ).toLowerCase();
-
-            const randomName =
-                crypto
-                    .randomBytes(16)
-                    .toString("hex");
-
-            const filename =
-                `${Date.now()}-${randomName}${extension}`;
-
-            cb(
-                null,
-                filename
-            );
-        }
-    });
 
 /* =========================================
    FILE FILTER
@@ -158,25 +98,19 @@ const fileFilter =
         );
     };
 
-/* =========================================
-   MULTER CONFIG
-   Maximum file size = 5 MB
+    /* =========================================
+   MULTER MEMORY STORAGE
 ========================================= */
 
-const upload =
-    multer({
+const upload = multer({
+    storage: multer.memoryStorage(),
+    fileFilter,
+    limits: {
+        fileSize: 5 * 1024 * 1024,
+        files: 1
+    }
+});
 
-        storage,
-
-        fileFilter,
-
-        limits: {
-            fileSize:
-                5 * 1024 * 1024,
-
-            files: 1
-        }
-    });
 
 /* =========================================
    GET MY DOCUMENTS
@@ -297,209 +231,81 @@ for (const documentType of requiredDocuments) {
 );
 
 /* =========================================
-   UPLOAD DOCUMENT
-   POST /api/student/documents/:documentId/upload
+   UPLOAD DOCUMENT TO CLOUDINARY
 ========================================= */
 
 router.post(
     "/:documentId/upload",
     studentAuthMiddleware,
     upload.single("document"),
-    async function (
-        req,
-        res
-    ) {
-
-        let uploadedFilePath = null;
+    async function (req, res) {
 
         try {
+            const studentId = req.student.studentId;
+            const documentId = Number(req.params.documentId);
 
-            const studentId =
-                req.student.studentId;
-
-            const documentId =
-                Number(
-                    req.params.documentId
-                );
-
-            /* ---------------------------------
-               VALIDATE DOCUMENT ID
-            --------------------------------- */
-
-            if (
-                !Number.isInteger(
-                    documentId
-                ) ||
-                documentId <= 0
-            ) {
-
+            if (!Number.isInteger(documentId) || documentId <= 0) {
                 return res.status(400).json({
-
                     success: false,
-
-                    message:
-                        "Invalid document ID."
+                    message: "Invalid document ID."
                 });
             }
-
-            /* ---------------------------------
-               CHECK FILE
-            --------------------------------- */
 
             if (!req.file) {
-
                 return res.status(400).json({
-
                     success: false,
-
-                    message:
-                        "Please select a document file."
+                    message: "Please select a document file."
                 });
             }
 
-            uploadedFilePath =
-                req.file.path;
+            const [documents] = await db.execute(
+                `
+                SELECT id, student_id, document_type, file_name, file_path, status
+                FROM student_documents
+                WHERE id = ? AND student_id = ?
+                LIMIT 1
+                `,
+                [documentId, studentId]
+            );
 
-            /* ---------------------------------
-               IMPORTANT:
-               CHECK OWNERSHIP
-            --------------------------------- */
-
-            const [documents] =
-                await db.execute(
-                    `
-                    SELECT
-                        id,
-                        student_id,
-                        document_type,
-                        file_name,
-                        file_path,
-                        status
-                    FROM student_documents
-                    WHERE id = ?
-                      AND student_id = ?
-                    LIMIT 1
-                    `,
-                    [
-                        documentId,
-                        studentId
-                    ]
-                );
-
-            if (
-                documents.length === 0
-            ) {
-
-                if (
-                    uploadedFilePath &&
-                    fs.existsSync(
-                        uploadedFilePath
-                    )
-                ) {
-
-                    fs.unlinkSync(
-                        uploadedFilePath
-                    );
-                }
-
+            if (documents.length === 0) {
                 return res.status(404).json({
-
                     success: false,
-
-                    message:
-                        "Document not found or access denied."
+                    message: "Document not found or access denied."
                 });
             }
 
-            const document =
-                documents[0];
+            const document = documents[0];
 
-            /* ---------------------------------
-               PREVENT RE-UPLOAD AFTER APPROVAL
-            --------------------------------- */
-
-            if (
-                document.status ===
-                "Approved"
-            ) {
-
-                if (
-                    uploadedFilePath &&
-                    fs.existsSync(
-                        uploadedFilePath
-                    )
-                ) {
-
-                    fs.unlinkSync(
-                        uploadedFilePath
-                    );
-                }
-
+            if (document.status === "Approved") {
                 return res.status(400).json({
-
                     success: false,
-
-                    message:
-                        "This document has already been approved and cannot be replaced."
+                    message: "This document has already been approved and cannot be replaced."
                 });
             }
 
-            /* ---------------------------------
-               DELETE OLD FILE
-               IF EXISTS
-            --------------------------------- */
+            const publicId =
+                `${Date.now()}-${crypto.randomBytes(16).toString("hex")}`;
 
-            if (
-                document.file_path
-            ) {
+            const cloudinaryResult = await new Promise((resolve, reject) => {
 
-                const oldFilePath =
-                    path.resolve(
-                        uploadRoot,
-                        document.file_path
-                    );
+                const stream = cloudinary.uploader.upload_stream(
+                    {
+                        folder: `hostel-student-documents/${studentId}`,
+                        public_id: publicId,
+                        resource_type: "auto"
+                    },
+                    (error, result) => {
+                        if (error) {
+                            return reject(error);
+                        }
 
-                const safeRoot =
-                    path.resolve(
-                        uploadRoot
-                    );
-
-                if (
-                    oldFilePath.startsWith(
-                        safeRoot
-                    ) &&
-                    fs.existsSync(
-                        oldFilePath
-                    )
-                ) {
-
-                    fs.unlinkSync(
-                        oldFilePath
-                    );
-                }
-            }
-
-            /* ---------------------------------
-               DATABASE RELATIVE PATH
-            --------------------------------- */
-
-            const filename =
-                path.basename(
-                    req.file.filename
+                        resolve(result);
+                    }
                 );
 
-            const relativePath =
-                path.join(
-                    String(studentId),
-                    filename
-                ).replace(
-                    /\\/g,
-                    "/"
-                );
-
-            /* ---------------------------------
-               UPDATE DOCUMENT RECORD
-            --------------------------------- */
+                stream.end(req.file.buffer);
+            });
 
             await db.execute(
                 `
@@ -511,84 +317,38 @@ router.post(
                     admin_remark = NULL,
                     uploaded_at = NOW(),
                     verified_at = NULL
-                WHERE id = ?
-                  AND student_id = ?
+                WHERE id = ? AND student_id = ?
                 `,
                 [
                     req.file.originalname,
-                    relativePath,
+                    cloudinaryResult.secure_url,
                     documentId,
                     studentId
                 ]
             );
 
             return res.status(200).json({
-
                 success: true,
-
-                message:
-                    "Document uploaded successfully.",
-
+                message: "Document uploaded successfully.",
                 document: {
-
-                    id:
-                        documentId,
-
-                    document_type:
-                        document.document_type,
-
-                    file_name:
-                        req.file.originalname,
-
-                    status:
-                        "Uploaded",
-
-                    uploaded_at:
-                        new Date()
+                    id: documentId,
+                    document_type: document.document_type,
+                    file_name: req.file.originalname,
+                    status: "Uploaded",
+                    uploaded_at: new Date()
                 }
             });
 
         } catch (error) {
 
             console.error(
-                "Student document upload error:",
+                "Student Cloudinary upload error:",
                 error
             );
 
-            /* ---------------------------------
-               DELETE FILE IF DATABASE FAILED
-            --------------------------------- */
-
-            if (
-                uploadedFilePath &&
-                fs.existsSync(
-                    uploadedFilePath
-                )
-            ) {
-
-                try {
-
-                    fs.unlinkSync(
-                        uploadedFilePath
-                    );
-
-                } catch (
-                    deleteError
-                ) {
-
-                    console.error(
-                        "Uploaded file cleanup error:",
-                        deleteError
-                    );
-                }
-            }
-
             return res.status(500).json({
-
                 success: false,
-
-                message:
-                    "Server error while uploading document."
+                message: "Server error while uploading document."
             });
         }
     }
@@ -602,136 +362,72 @@ router.post(
 router.get(
     "/:documentId/file",
     studentAuthMiddleware,
-    async function (
-        req,
-        res
-    ) {
+    async function (req, res) {
 
         try {
+            const studentId = req.student.studentId;
+            const documentId = Number(req.params.documentId);
 
-            const studentId =
-                req.student.studentId;
-
-            const documentId =
-                Number(
-                    req.params.documentId
-                );
-
-            if (
-                !Number.isInteger(
-                    documentId
-                ) ||
-                documentId <= 0
-            ) {
-
+            if (!Number.isInteger(documentId) || documentId <= 0) {
                 return res.status(400).json({
-
                     success: false,
-
-                    message:
-                        "Invalid document ID."
+                    message: "Invalid document ID."
                 });
             }
 
-            /* ---------------------------------
-               OWNERSHIP CHECK
-            --------------------------------- */
+            /* OWNERSHIP CHECK */
 
-            const [documents] =
-                await db.execute(
-                    `
-                    SELECT
-                        id,
-                        file_name,
-                        file_path
-                    FROM student_documents
-                    WHERE id = ?
-                      AND student_id = ?
-                    LIMIT 1
-                    `,
-                    [
-                        documentId,
-                        studentId
-                    ]
-                );
-
-            if (
-                documents.length === 0
-            ) {
-
-                return res.status(404).json({
-
-                    success: false,
-
-                    message:
-                        "Document not found or access denied."
-                });
-            }
-
-            const document =
-                documents[0];
-
-            if (
-                !document.file_path
-            ) {
-
-                return res.status(404).json({
-
-                    success: false,
-
-                    message:
-                        "No file has been uploaded for this document."
-                });
-            }
-
-            const safeRoot =
-                path.resolve(
-                    uploadRoot
-                );
-
-            const filePath =
-                path.resolve(
-                    uploadRoot,
-                    document.file_path
-                );
-
-            /* ---------------------------------
-               PATH TRAVERSAL PROTECTION
-            --------------------------------- */
-
-            if (
-                !filePath.startsWith(
-                    safeRoot
-                )
-            ) {
-
-                return res.status(403).json({
-
-                    success: false,
-
-                    message:
-                        "Invalid document path."
-                });
-            }
-
-            if (
-                !fs.existsSync(
-                    filePath
-                )
-            ) {
-
-                return res.status(404).json({
-
-                    success: false,
-
-                    message:
-                        "Document file not found."
-                });
-            }
-
-            return res.sendFile(
-                filePath
+            const [documents] = await db.execute(
+                `
+                SELECT id, file_name, file_path
+                FROM student_documents
+                WHERE id = ?
+                  AND student_id = ?
+                LIMIT 1
+                `,
+                [documentId, studentId]
             );
+
+            if (documents.length === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Document not found or access denied."
+                });
+            }
+
+            const document = documents[0];
+
+            if (!document.file_path) {
+                return res.status(404).json({
+                    success: false,
+                    message: "No file has been uploaded for this document."
+                });
+            }
+
+            /* VALIDATE CLOUDINARY URL */
+
+            let fileUrl;
+
+            try {
+                fileUrl = new URL(document.file_path);
+            } catch {
+                return res.status(404).json({
+                    success: false,
+                    message: "Invalid or unavailable Cloudinary document URL."
+                });
+            }
+
+            if (
+                fileUrl.protocol !== "https:" ||
+                fileUrl.hostname !== "res.cloudinary.com"
+            ) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Invalid document storage URL."
+                });
+            }
+
+            return res.redirect(fileUrl.toString());
 
         } catch (error) {
 
@@ -741,11 +437,8 @@ router.get(
             );
 
             return res.status(500).json({
-
                 success: false,
-
-                message:
-                    "Server error while opening document."
+                message: "Server error while opening document."
             });
         }
     }
