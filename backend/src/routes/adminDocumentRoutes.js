@@ -5,13 +5,6 @@ const authMiddleware =
 
 const router = express.Router();
 
-const uploadRoot =
-    path.resolve(
-        __dirname,
-        "../../uploads/student-documents"
-    );
-
-
 /* =========================================
    GET ALL STUDENT DOCUMENTS
 ========================================= */
