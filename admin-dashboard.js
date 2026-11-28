@@ -11,10 +11,10 @@
    ========================================================= */
 
 const API_BASE_URL =
-    window.location.hostname === "localhost"
+    ["localhost", "127.0.0.1"].includes(window.location.hostname)
         ? "http://localhost:7000"
         : "https://hostel-website-m9qe.onrender.com";
-
+        
 const state = {
     currentSection: "dashboard",
     loading: false,
@@ -58,9 +58,10 @@ function initializeDashboard() {
         "INITIALIZE DASHBOARD CALLED"
     );
 
-    setupNavigation();
+       setupNavigation();
     setupMobileSidebar();
     setupButtons();
+    setupChangePassword();
     setupModals();
     setupForms();
     setupApplicationActions();
@@ -628,6 +629,7 @@ const sectionMap = {
     complaints: "sectionComplaints",
     notices: "sectionNotices",
     reports: "sectionReports",
+    settings: "sectionSettings",
     "student-documents": "sectionStudentDocuments"
 };
 
@@ -876,9 +878,11 @@ function updatePageTitle(
         notices:
             "Notices",
 
-        reports:
-            "Reports"
+              reports:
+            "Reports",
 
+        settings:
+            "Account Settings"
     };
 
 
@@ -965,7 +969,100 @@ function closeMobileSidebar() {
 }
 
 
+/* =========================================================
+   ADMIN CHANGE PASSWORD
+========================================================= */
 
+function setupChangePassword() {
+
+    const passwordForm =
+        document.getElementById("changePasswordForm");
+
+    if (
+        !passwordForm ||
+        passwordForm.dataset.ready === "true"
+    ) {
+        return;
+    }
+
+    passwordForm.dataset.ready = "true";
+
+    passwordForm.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+            const currentPassword =
+                document.getElementById("currentPassword").value;
+
+            const newPassword =
+                document.getElementById("newPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const message =
+                document.getElementById("passwordChangeMessage");
+
+            const button =
+                document.getElementById("changePasswordBtn");
+
+            if (newPassword.length < 8) {
+                message.textContent =
+                    "New password must be at least 8 characters.";
+
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                message.textContent =
+                    "New passwords do not match.";
+
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Updating...";
+
+            message.textContent = "";
+
+            try {
+
+               const result = await apiRequest(
+    "/api/admin/change-password",
+    {
+        method: "POST",
+        body: JSON.stringify({
+            currentPassword,
+            newPassword,
+            confirmPassword
+        })
+    },
+    false
+);
+
+                message.textContent =
+                    result.message || "Password changed successfully.";
+
+                passwordForm.reset();
+
+            } catch (error) {
+
+                message.textContent =
+                    error.message || "Unable to change password.";
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "🔒 Update Password";
+
+            }
+
+        }
+    );
+
+}
 
 
 /* =========================================================
@@ -3780,11 +3877,7 @@ function renderStudents(
 
 
                 return `
-                    <tr>
-
-                        <td>
-                            ${escapeHTML(id)}
-                        </td>
+                                       <tr>
 
                         <td>
                             ${escapeHTML(name)}

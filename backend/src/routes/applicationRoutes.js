@@ -2,6 +2,7 @@ const express = require("express");
 const db = require("../config/db");
 const authMiddleware = require("../middleware/authMiddleware");
 const bcrypt = require("bcrypt");
+const { sendAdmissionEmail } = require("../services/emailService");
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
@@ -146,6 +147,7 @@ router.get("/", authMiddleware, async (req, res) => {
     application_code,
     student_name,
                 mobile,
+                 email,
                 course,
                 year,
                 college_name,
@@ -188,6 +190,7 @@ router.get("/", authMiddleware, async (req, res) => {
                 id,
                 student_name,
                 mobile,
+                email,
                 course,
                 year,
                 college_name,
@@ -1049,6 +1052,7 @@ router.post(
     application_code,
     student_name,
     mobile,
+    email,
     course,
     year,
     status,
@@ -1295,6 +1299,29 @@ const passwordHash =
             await connection.commit();
 
             /* =========================================
+   11. SEND ADMISSION EMAIL
+========================================= */
+
+let emailNotification = {
+    success: false,
+    message: "Student email address not available."
+};
+
+console.log("ADMISSION EMAIL CHECK:", application.email ? "EMAIL FOUND" : "EMAIL MISSING");
+
+if (application.email) {
+
+    emailNotification = await sendAdmissionEmail({
+        email: application.email,
+        student_name: application.student_name,
+        application_code: application.application_code,
+        room_number: room_number,
+        admission_date: admission_date
+    });
+
+}
+
+            /* =========================================
                11. RESPONSE
             ========================================= */
 
@@ -1313,7 +1340,8 @@ const passwordHash =
                         room_number,
                     admission_date:
                         admission_date
-                }
+                },
+                emailNotification: emailNotification
             });
 
         } catch (error) {

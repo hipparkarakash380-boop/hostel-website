@@ -266,6 +266,25 @@
         <nav class="sidebar-nav">
 
             <!-- REPORTS -->
+
+
+<!-- SETTINGS -->
+<button
+    type="button"
+    id="navSettings"
+    data-section="settings"
+    class="sidebar-nav-item"
+>
+    <span class="sidebar-nav-icon">
+        ⚙️
+    </span>
+
+    <span class="sidebar-nav-text">
+        Settings
+    </span>
+</button>
+
+
            <button
     type="button"
     id="navReports"
@@ -2868,6 +2887,134 @@
                 </div>
 
             </section>
+
+            <!-- =================================================
+     SETTINGS SECTION
+================================================== -->
+
+<section
+    id="sectionSettings"
+    class="admin-section"
+>
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-eyebrow">
+                ⚙️ ADMIN SETTINGS
+            </span>
+
+            <h2>
+                Account Settings
+            </h2>
+
+            <p>
+                Manage your administrator account security.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="content-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <span class="card-eyebrow">
+                    🔐 ACCOUNT SECURITY
+                </span>
+
+                <h3>
+                    Change Password
+                </h3>
+
+                <p>
+                    Update your administrator login password.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form id="changePasswordForm">
+
+            <div class="form-group">
+
+                <label for="currentPassword">
+                    Current Password
+                </label>
+
+                <input
+                    type="password"
+                    id="currentPassword"
+                    name="currentPassword"
+                    placeholder="Enter current password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="newPassword">
+                    New Password
+                </label>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    name="newPassword"
+                    placeholder="Enter new password (minimum 8 characters)"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm New Password
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm new password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+
+            <div id="passwordChangeMessage" role="status"></div>
+
+
+            <button
+                type="submit"
+                id="changePasswordBtn"
+                class="primary-btn"
+            >
+                🔒 Update Password
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
 
 
         </main>

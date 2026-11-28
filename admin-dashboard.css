@@ -22705,3 +22705,703 @@ p {
         cursor: pointer !important;
     }
 }
+
+
+/* =========================================================
+   PREMIUM ADMIN SETTINGS - CHANGE PASSWORD
+========================================================= */
+
+#sectionSettings {
+    position: relative;
+    padding: 30px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #f0f9ff,
+        #faf5ff
+    );
+    box-shadow: 0 12px 35px rgba(49, 46, 129, 0.12);
+}
+
+/* SETTINGS HEADING */
+
+#sectionSettings .section-heading {
+    padding: 25px;
+    margin-bottom: 28px;
+    border-radius: 20px;
+    background: linear-gradient(
+        120deg,
+        #312e81,
+        #4f46e5,
+        #7c3aed
+    );
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.30);
+}
+
+#sectionSettings .section-heading h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.20);
+}
+
+#sectionSettings .section-heading p {
+    color: #e0e7ff;
+    font-size: 15px;
+}
+
+/* PASSWORD FORM CARD */
+
+#changePasswordForm {
+    max-width: 720px;
+    padding: 35px;
+    margin: 25px auto;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f8faff
+    );
+    border: 1px solid #e0e7ff;
+    box-shadow:
+        0 15px 35px rgba(79, 70, 229, 0.13),
+        0 5px 12px rgba(14, 165, 233, 0.08);
+    transition: all 0.35s ease;
+}
+
+#changePasswordForm:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 22px 45px rgba(79, 70, 229, 0.20),
+        0 8px 18px rgba(14, 165, 233, 0.12);
+}
+
+/* PASSWORD INPUTS */
+
+#changePasswordForm input {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 17px;
+    margin: 10px 0 20px;
+    border: 2px solid #dbeafe;
+    border-radius: 13px;
+    outline: none;
+    background: linear-gradient(135deg, #ffffff, #f0f9ff);
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0 5px 13px rgba(59, 130, 246, 0.09);
+    transition: all 0.3s ease;
+}
+
+#changePasswordForm input:hover {
+    border-color: #818cf8;
+    box-shadow: 0 7px 17px rgba(99, 102, 241, 0.15);
+}
+
+#changePasswordForm input:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.13),
+        0 8px 20px rgba(79, 70, 229, 0.15);
+    transform: translateY(-2px);
+}
+
+/* UPDATE PASSWORD BUTTON */
+
+#changePasswordBtn {
+    min-height: 54px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        110deg,
+        #2563eb,
+        #6366f1,
+        #9333ea
+    );
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow:
+        0 9px 22px rgba(79, 70, 229, 0.30),
+        0 4px 10px rgba(147, 51, 234, 0.18);
+    transition: all 0.3s ease;
+}
+
+#changePasswordBtn:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: linear-gradient(
+        110deg,
+        #1d4ed8,
+        #7c3aed,
+        #c026d3
+    );
+    box-shadow: 0 15px 30px rgba(124, 58, 237, 0.35);
+}
+
+#changePasswordBtn:active {
+    transform: scale(0.97);
+}
+
+#changePasswordBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* PASSWORD MESSAGE */
+
+#passwordChangeMessage {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    color: #4338ca;
+    background: linear-gradient(120deg, #eef2ff, #f5f3ff);
+    border-left: 4px solid #6366f1;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(99, 102, 241, 0.10);
+}
+
+/* SMOOTH ANIMATION */
+
+#sectionSettings,
+#changePasswordForm,
+#changePasswordBtn,
+#passwordChangeMessage {
+    animation: settingsFadeIn 0.6s ease both;
+}
+
+@keyframes settingsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    #sectionSettings {
+        padding: 15px;
+    }
+
+    #sectionSettings .section-heading {
+        padding: 20px;
+    }
+
+    #sectionSettings .section-heading h2 {
+        font-size: 24px;
+    }
+
+    #changePasswordForm {
+        padding: 22px;
+        margin: 15px auto;
+    }
+
+    #changePasswordBtn {
+        width: 100%;
+    }
+}
+
+
+
+/* =========================================================
+   PREMIUM SETTINGS TEXT DESIGN
+========================================================= */
+
+/* ACCOUNT SECURITY EYEBROW */
+
+#sectionSettings .section-eyebrow {
+    display: inline-block;
+    color: #7c3aed;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 8px rgba(124, 58, 237, 0.20);
+}
+
+/* CHANGE PASSWORD HEADING */
+
+#sectionSettings h3 {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    color: #312e81;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    text-shadow: 0 3px 10px rgba(49, 46, 129, 0.15);
+}
+
+/* DESCRIPTION TEXT */
+
+#sectionSettings p {
+    color: #475569;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+/* FORM LABELS */
+
+#changePasswordForm label {
+    display: block;
+    margin-bottom: 9px;
+    color: #4338ca;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 6px rgba(79, 70, 229, 0.12);
+}
+
+/* INPUT TEXT */
+
+#changePasswordForm input {
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* INPUT PLACEHOLDER */
+
+#changePasswordForm input::placeholder {
+    color: #64748b;
+    font-weight: 500;
+    opacity: 1;
+}
+
+/* SETTINGS MAIN HEADING */
+
+#sectionSettings .section-heading h2 {
+    font-size: 34px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ACCOUNT SETTINGS DESCRIPTION */
+
+#sectionSettings .section-heading p {
+    color: #e0e7ff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* PASSWORD MESSAGE */
+
+#passwordChangeMessage {
+    color: #4338ca;
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: 0 2px 5px rgba(79, 70, 229, 0.10);
+}
+
+/* HEADING HOVER EFFECT */
+
+#sectionSettings h3 {
+    transition: all 0.3s ease;
+}
+
+#sectionSettings h3:hover {
+    color: #7c3aed;
+    text-shadow: 0 5px 14px rgba(124, 58, 237, 0.25);
+}
+
+/* MOBILE HEADING */
+
+@media (max-width: 768px) {
+    #sectionSettings h3 {
+        font-size: 23px;
+    }
+
+    #sectionSettings .section-heading h2 {
+        font-size: 27px;
+    }
+
+    #changePasswordForm label {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================================
+   ULTRA PREMIUM SETTINGS PAGE BACKGROUND
+========================================================= */
+
+#sectionSettings {
+    background: linear-gradient(
+        135deg,
+        #dbeafe 0%,
+        #ede9fe 35%,
+        #fce7f3 70%,
+        #cffafe 100%
+    ) !important;
+
+    padding: 28px !important;
+    border-radius: 24px !important;
+
+    box-shadow:
+        0 15px 40px rgba(79, 70, 229, 0.18),
+        0 5px 15px rgba(6, 182, 212, 0.12) !important;
+}
+
+/* SETTINGS CONTENT AREA */
+
+#sectionSettings > * {
+    transition: all 0.3s ease;
+}
+
+/* CHANGE PASSWORD CONTENT CARD */
+
+#sectionSettings .section-heading:not(:first-child) {
+    border-radius: 20px;
+}
+
+/* CHANGE PASSWORD HEADING */
+
+#sectionSettings h3 {
+    color: #4338ca !important;
+    font-size: 30px !important;
+    font-weight: 900 !important;
+
+    text-shadow:
+        0 3px 10px rgba(79, 70, 229, 0.20) !important;
+}
+
+/* DESCRIPTION TEXT - SPECIAL COLOR */
+
+#sectionSettings p:not(.section-heading p) {
+    color: #0e7490 !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px;
+
+    text-shadow:
+        0 2px 8px rgba(6, 182, 212, 0.20) !important;
+}
+
+/* SETTINGS FORM PREMIUM BACKGROUND */
+
+#changePasswordForm {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #eff6ff,
+        #f5f3ff
+    ) !important;
+
+    border: 2px solid #c4b5fd !important;
+
+    box-shadow:
+        0 18px 40px rgba(79, 70, 229, 0.18),
+        0 8px 20px rgba(14, 165, 233, 0.12) !important;
+}
+
+#changePasswordForm:hover {
+    box-shadow:
+        0 24px 50px rgba(124, 58, 237, 0.25),
+        0 10px 25px rgba(6, 182, 212, 0.18) !important;
+}
+
+/* COLORFUL INPUT LABELS */
+
+#changePasswordForm label {
+    color: #6d28d9 !important;
+    font-size: 17px !important;
+    font-weight: 900 !important;
+}
+
+/* PREMIUM INPUT FIELDS */
+
+#changePasswordForm input {
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #eff6ff
+    ) !important;
+
+    border: 2px solid #bfdbfe !important;
+
+    box-shadow:
+        0 6px 15px rgba(59, 130, 246, 0.12) !important;
+}
+
+#changePasswordForm input:focus {
+    border-color: #8b5cf6 !important;
+
+    box-shadow:
+        0 0 0 4px rgba(139, 92, 246, 0.15),
+        0 10px 22px rgba(79, 70, 229, 0.18) !important;
+}
+
+/* COLORFUL PASSWORD BUTTON */
+
+#changePasswordBtn {
+    background: linear-gradient(
+        110deg,
+        #2563eb,
+        #7c3aed,
+        #db2777
+    ) !important;
+
+    box-shadow:
+        0 12px 25px rgba(124, 58, 237, 0.30),
+        0 5px 12px rgba(219, 39, 119, 0.18) !important;
+}
+
+#changePasswordBtn:hover {
+    background: linear-gradient(
+        110deg,
+        #0891b2,
+        #4f46e5,
+        #9333ea
+    ) !important;
+
+    box-shadow:
+        0 16px 32px rgba(79, 70, 229, 0.35) !important;
+}
+
+/* MOBILE BACKGROUND */
+
+@media (max-width: 768px) {
+    #sectionSettings {
+        padding: 15px !important;
+    }
+
+    #sectionSettings h3 {
+        font-size: 24px !important;
+    }
+
+    #sectionSettings p:not(.section-heading p) {
+        font-size: 16px !important;
+    }
+}
+
+
+/* =========================================================
+   PREMIUM ADMIN PAGE BACKGROUND
+========================================================= */
+
+main {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(59, 130, 246, 0.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(168, 85, 247, 0.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 90%,
+            rgba(236, 72, 153, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #dbeafe,
+            #ede9fe,
+            #fce7f3,
+            #cffafe
+        ) !important;
+
+    background-attachment: fixed !important;
+    transition: background 0.4s ease;
+}
+
+
+/* =========================================================
+   PREMIUM ACCOUNT SECURITY HEADER BACKGROUND
+========================================================= */
+
+#sectionSettings .content-card > .card-header {
+    position: relative;
+    overflow: hidden;
+
+    padding: 28px 30px;
+    margin: -1px -1px 25px;
+
+    border-radius: 20px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255, 255, 255, 0.35),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #dbeafe 0%,
+            #c4b5fd 40%,
+            #fbcfe8 75%,
+            #a5f3fc 100%
+        );
+
+    border: 1px solid rgba(129, 140, 248, 0.35);
+
+    box-shadow:
+        0 12px 28px rgba(79, 70, 229, 0.18),
+        0 5px 14px rgba(219, 39, 119, 0.10);
+}
+
+/* ACCOUNT SECURITY LABEL */
+
+#sectionSettings .card-eyebrow {
+    display: inline-block;
+
+    color: #7c3aed;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    text-shadow: 0 2px 8px rgba(124, 58, 237, 0.20);
+}
+
+/* CHANGE PASSWORD HEADING */
+
+#sectionSettings .card-header h3 {
+    color: #312e81;
+    font-size: 32px;
+    font-weight: 900;
+    margin: 12px 0;
+
+    text-shadow: 0 4px 10px rgba(49, 46, 129, 0.18);
+}
+
+/* DESCRIPTION */
+
+#sectionSettings .card-header p {
+    color: #075985 !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1.7;
+
+    text-shadow: 0 2px 8px rgba(14, 116, 144, 0.18);
+}
+
+/* HEADER HOVER */
+
+#sectionSettings .content-card > .card-header {
+    transition: all 0.35s ease;
+}
+
+#sectionSettings .content-card > .card-header:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 18px 35px rgba(79, 70, 229, 0.23),
+        0 8px 18px rgba(219, 39, 119, 0.15);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    #sectionSettings .content-card > .card-header {
+        padding: 22px 18px;
+    }
+
+    #sectionSettings .card-header h3 {
+        font-size: 25px;
+    }
+
+    #sectionSettings .card-header p {
+        font-size: 16px !important;
+    }
+}
+
+/* =========================================
+   ROOM STUDENTS MODAL SCROLL FIX
+========================================= */
+
+#roomStudentsModal {
+    overflow-y: auto;
+    padding: 15px;
+}
+
+#roomStudentsModal .admin-modal-box {
+    display: flex;
+    flex-direction: column;
+    width: min(620px, 95vw);
+    max-height: 85vh;
+    height: 85vh;
+    overflow: hidden;
+}
+
+/* Header stays fixed */
+#roomStudentsModal .admin-modal-header {
+    flex-shrink: 0;
+}
+
+/* Students list scroll area */
+#roomStudentsModal .room-students-modal-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #6478ef #e8edff;
+}
+
+/* Student cards */
+#roomStudentsModal .room-students-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Close button area stays fixed */
+#roomStudentsModal .modal-actions {
+    flex-shrink: 0;
+}
+
+/* Chrome / Edge scrollbar */
+#roomStudentsModal .room-students-modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+#roomStudentsModal .room-students-modal-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #4776ff, #923bff);
+    border-radius: 20px;
+}
+
+#roomStudentsModal .room-students-modal-body::-webkit-scrollbar-track {
+    background: #edf1ff;
+    border-radius: 20px;
+}
+
+/* NOTICE CARDS - PROPER SPACING */
+
+#sectionNotices .notices-grid {
+    row-gap: 28px !important;
+    column-gap: 24px !important;
+    align-content: start !important;
+}
+
+#sectionNotices .notice-card {
+    margin-bottom: 0 !important;
+}
+
+/* NOTICE CARDS - VERTICAL SPACING FIX */
+
+#sectionNotices .notice-card {
+    margin-bottom: 30px !important;
+}
+
+#sectionNotices .notice-card + .notice-card {
+    margin-top: 20px !important;
+}

@@ -38,6 +38,7 @@ router.post("/login", async (req, res) => {
             admin.password_hash
         );
 
+        
         if (!passwordMatch) {
             return res.status(401).json({
                 success: false,
@@ -71,6 +72,89 @@ router.post("/login", async (req, res) => {
         });
     }
 });
+
+
+router.post("/change-password", authMiddleware, async (req, res) => {
+    try {
+        const { currentPassword, newPassword, confirmPassword } = req.body;
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "All password fields are required"
+            });
+        }
+
+        if (newPassword.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "New password must be at least 8 characters"
+            });
+        }
+
+        if (newPassword !== confirmPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "New passwords do not match"
+            });
+        }
+
+        if (currentPassword === newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "New password must be different"
+            });
+        }
+
+        
+
+        const [admins] = await db.execute(
+            "SELECT password_hash FROM admins WHERE id = ? LIMIT 1",
+            [req.admin.id]
+        );
+
+        if (admins.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Admin not found"
+            });
+        }
+
+        const passwordMatch = await bcrypt.compare(
+            currentPassword,
+            admins[0].password_hash
+        );
+
+        
+        if (!passwordMatch) {
+            return res.status(401).json({
+                success: false,
+                message: "Current password is incorrect"
+            });
+        }
+
+        const newPasswordHash = await bcrypt.hash(newPassword, 12);
+
+        await db.execute(
+            "UPDATE admins SET password_hash = ? WHERE id = ?",
+            [newPasswordHash, req.admin.id]
+        );
+
+        return res.json({
+            success: true,
+            message: "Password changed successfully"
+        });
+
+    } catch (error) {
+        console.error("Change password error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
+});
+
 
 router.get("/verify", authMiddleware, (req, res) => {
     res.json({
