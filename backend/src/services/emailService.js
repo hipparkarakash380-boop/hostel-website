@@ -11,6 +11,20 @@ async function sendAdmissionEmail(student) {
             }
         });
 
+        const loginDetails = student.temporaryPassword
+    ? `
+        <p><strong>Student Login Details:</strong></p>
+        <p>Username: ${student.username}</p>
+        <p>Temporary Password: ${student.temporaryPassword}</p>
+        <p style="color: #dc2626;">
+            Please change your password after your first login.
+        </p>
+    `
+    : `
+        <p><strong>Student Username:</strong> ${student.username}</p>
+        <p>Please use your existing password to log in.</p>
+    `;
+
         const mailOptions = {
             from: `"Hostel Administration" <${process.env.EMAIL_USER}>`,
             to: student.email,
@@ -24,8 +38,10 @@ async function sendAdmissionEmail(student) {
                     <p>Application Code: ${student.application_code}</p>
                     <p>Room Number: ${student.room_number}</p>
                     <p>Admission Date: ${student.admission_date}</p>
-                    <p>Thank you,<br>Hostel Administration</p>
-                </div>
+
+
+${loginDetails}
+</div>
             `
         };
 
@@ -46,4 +62,39 @@ async function sendAdmissionEmail(student) {
     }
 }
 
-module.exports = { sendAdmissionEmail };
+async function sendTestEmail(receiverEmail) {
+    try {
+        const transporter = nodemailer.createTransport({
+            service: "gmail",
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_APP_PASSWORD
+            }
+        });
+
+        await transporter.sendMail({
+            from: `"Hostel Administration" <${process.env.EMAIL_USER}>`,
+            to: receiverEmail,
+            subject: "Hostel Website - Email Test",
+            text: "Congratulations! Your Hostel Website email notification system is working successfully."
+        });
+
+        return {
+            success: true,
+            message: "Test email sent successfully."
+        };
+
+    } catch (error) {
+        console.error("Test email error:", error.message);
+
+        return {
+            success: false,
+            message: "Test email could not be sent."
+        };
+    }
+}
+
+module.exports = {
+    sendAdmissionEmail,
+    sendTestEmail
+};

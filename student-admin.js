@@ -330,6 +330,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 "profileMobile"
             );
 
+            const profileEmail =
+    document.getElementById(
+        "profileEmail"
+    );
+
         const profileCourse =
             document.getElementById(
                 "profileCourse"
@@ -362,6 +367,11 @@ document.addEventListener("DOMContentLoaded", function () {
             profileMobile.textContent =
                 mobile;
         }
+
+        if (profileEmail) {
+    profileEmail.textContent =
+        student.email || "—";
+}
 
 
         if (profileCourse) {

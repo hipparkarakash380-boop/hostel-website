@@ -1,7 +1,9 @@
-const express = require("express");
+﻿const express = require("express");
 const db = require("../config/db");
 const authMiddleware =
     require("../middleware/authMiddleware");
+    const fs = require("fs");
+const path = require("path");
 
 const router = express.Router();
 
@@ -243,28 +245,34 @@ router.get(
     async function (req, res) {
 
         try {
-            const documentId = Number(req.params.documentId);
 
-            if (!Number.isInteger(documentId) || documentId <= 0) {
+            const documentId =
+                Number(req.params.documentId);
+
+            if (
+                !Number.isInteger(documentId) ||
+                documentId <= 0
+            ) {
                 return res.status(400).json({
                     success: false,
                     message: "Invalid document ID."
                 });
             }
 
-            const [documents] = await db.execute(
-                `
-                SELECT
-                    id,
-                    student_id,
-                    file_name,
-                    file_path
-                FROM student_documents
-                WHERE id = ?
-                LIMIT 1
-                `,
-                [documentId]
-            );
+            const [documents] =
+                await db.execute(
+                    `
+                    SELECT
+                        id,
+                        student_id,
+                        file_name,
+                        file_path
+                    FROM student_documents
+                    WHERE id = ?
+                    LIMIT 1
+                    `,
+                    [documentId]
+                );
 
             if (documents.length === 0) {
                 return res.status(404).json({
@@ -282,28 +290,81 @@ router.get(
                 });
             }
 
-            let fileUrl;
+            /* CLOUDINARY DOCUMENT */
 
-            try {
-                fileUrl = new URL(document.file_path);
-            } catch {
-                return res.status(404).json({
+            if (
+                document.file_path.startsWith("https://")
+            ) {
+
+                let fileUrl;
+
+                try {
+                    fileUrl = new URL(document.file_path);
+                } catch {
+                    return res.status(400).json({
+                        success: false,
+                        message: "Invalid document URL."
+                    });
+                }
+
+                if (
+                    fileUrl.protocol !== "https:" ||
+                    fileUrl.hostname !== "res.cloudinary.com"
+                ) {
+                    return res.status(403).json({
+                        success: false,
+                        message: "Invalid document storage URL."
+                    });
+                }
+
+                return res.redirect(fileUrl.toString());
+            }
+
+            /* LOCAL SERVER DOCUMENT */
+
+            const documentDirectory =
+                path.resolve(
+                    __dirname,
+                    "../../uploads/student-documents"
+                );
+
+            const filePath =
+                path.resolve(
+                    documentDirectory,
+                    document.file_path
+                );
+
+            // SECURITY CHECK
+            if (
+                !filePath.startsWith(
+                    documentDirectory + path.sep
+                )
+            ) {
+                return res.status(403).json({
                     success: false,
-                    message: "Invalid or unavailable Cloudinary document URL."
+                    message: "Invalid document file path."
                 });
             }
 
             if (
-                fileUrl.protocol !== "https:" ||
-                fileUrl.hostname !== "res.cloudinary.com"
+                !fs.existsSync(filePath) ||
+                !fs.statSync(filePath).isFile()
             ) {
-                return res.status(403).json({
+                return res.status(404).json({
                     success: false,
-                    message: "Invalid document storage URL."
+                    message: "Document file not found on server."
                 });
             }
 
-            return res.redirect(fileUrl.toString());
+            res.setHeader(
+                "Content-Disposition",
+                "inline; filename=" +
+                encodeURIComponent(
+                    path.basename(document.file_name || filePath)
+                )
+            );
+
+            return res.sendFile(filePath);
 
         } catch (error) {
 
@@ -319,6 +380,7 @@ router.get(
         }
     }
 );
+
 
 module.exports =
     router;

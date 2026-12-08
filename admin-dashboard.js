@@ -6229,15 +6229,8 @@ console.log(
     "background:#07111f;color:#ffffff;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:900;"
 );
 
-/* =========================================================
-   ADMIN STUDENT DOCUMENTS
-   ========================================================= */
-
 const ADMIN_DOCUMENT_API =
-    `${window.location.hostname === "localhost"
-        ? "http://localhost:7000"
-        : "https://hostel-website-m9qe.onrender.com"}/api/admin/documents`;
-
+    `${API_BASE_URL}/api/admin/documents`;
 /* =========================================================
    LOAD ADMIN STUDENT DOCUMENTS
    ========================================================= */
@@ -7691,58 +7684,56 @@ async function loadAdminDocumentPreview(
    OPEN FILE
 ========================================================= */
 
-async function openAdminDocumentFile(
-    documentId
-) {
+async function openAdminDocumentFile(documentId) {
 
-    const token =
-        localStorage.getItem(
-            "adminToken"
-        );
+    const token = localStorage.getItem("adminToken");
 
     if (!token) {
+        console.error("Admin token not found.");
         return;
     }
 
     try {
 
-        const response =
-            await fetch(
-                `${ADMIN_DOCUMENT_API}/${documentId}/file`,
-                {
-                    method: "GET",
-                    headers: {
-                        Authorization:
-                            `Bearer ${token}`
-                    }
+        const response = await fetch(
+            `${ADMIN_DOCUMENT_API}/${documentId}/file`,
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`
                 }
-            );
+            }
+        );
+
+        // DEBUG INFORMATION
+        console.log("DOCUMENT API STATUS:", response.status);
+        const responseData =
+    await response.clone().json().catch(() => null);
+
+console.log(
+    "DOCUMENT API RESPONSE:",
+    responseData
+);
+        console.log("DOCUMENT API URL:", response.url);
+        console.log("DOCUMENT CONTENT TYPE:", response.headers.get("content-type"));
+        console.log("DOCUMENT REDIRECTED:", response.redirected);
 
         if (!response.ok) {
-            throw new Error(
-                "Unable to open document."
-            );
+            throw new Error("Unable to open document. Status: " + response.status);
         }
 
-        const blob =
-            await response.blob();
+        const blob = await response.blob();
 
-        const url =
-            URL.createObjectURL(
-                blob
-            );
+        console.log("DOCUMENT BLOB TYPE:", blob.type);
+        console.log("DOCUMENT BLOB SIZE:", blob.size);
 
-        window.open(
-            url,
-            "_blank"
-        );
+        const url = URL.createObjectURL(blob);
+
+        window.open(url, "_blank");
 
     } catch (error) {
 
-        console.error(
-            "Admin document open error:",
-            error
-        );
+        console.error("Admin document open error:", error);
 
         showAdminDocumentToast(
             "Unable to open document.",
@@ -9034,174 +9025,6 @@ document.addEventListener(
         }
     },
     true
-);
-
-/* =========================================================
-   ADMIT STUDENT FORM
-========================================================= */
-
-document.addEventListener(
-    "submit",
-    async function (event) {
-
-        const form =
-            event.target.closest(
-                "#admitStudentForm"
-            );
-
-        if (!form) {
-            return;
-        }
-
-        event.preventDefault();
-
-        const applicationId =
-            document.getElementById(
-                "admitApplicationId"
-            )?.value;
-
-        const roomNumber =
-            document.getElementById(
-                "admitStudentRoom"
-            )?.value;
-
-        const admissionDate =
-            document.getElementById(
-                "admitAdmissionDate"
-            )?.value;
-
-        const message =
-            document.getElementById(
-                "admitStudentMessage"
-            );
-
-        const submitButton =
-            document.getElementById(
-                "confirmAdmitStudentBtn"
-            );
-
-        if (!applicationId) {
-
-            console.error(
-                "Admit application ID missing."
-            );
-
-            return;
-        }
-
-        if (!roomNumber) {
-
-            if (message) {
-                message.textContent =
-                    "Please select a room.";
-            }
-
-            return;
-        }
-
-        if (!admissionDate) {
-
-            if (message) {
-                message.textContent =
-                    "Please select admission date.";
-            }
-
-            return;
-        }
-
-        try {
-
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.textContent =
-                    "Admitting...";
-            }
-
-            if (message) {
-                message.textContent = "";
-            }
-
-            console.log(
-                "ADMIT STUDENT REQUEST:",
-                {
-                    applicationId,
-                    roomNumber,
-                    admissionDate
-                }
-            );
-
-            const data =
-                await apiRequest(
-                    `/api/applications/${encodeURIComponent(applicationId)}/admit`,
-                    {
-                        method: "POST",
-                        body: JSON.stringify({
-                            room_number:
-                                roomNumber,
-                            admission_date:
-                                admissionDate
-                        })
-                    }
-                );
-
-            console.log(
-                "STUDENT ADMISSION SUCCESS:",
-                data
-            );
-
-            if (message) {
-                message.textContent =
-                    "Student admitted successfully.";
-            }
-
-            alert(
-                `Student admitted successfully!\n\nUsername: ${data.student.username}\nTemporary Password: ${data.student.temporaryPassword}`
-            );
-
-            const modal =
-                document.getElementById(
-                    "admitStudentModal"
-                );
-
-            if (modal) {
-                modal.hidden = true;
-                modal.style.display =
-                    "none";
-            }
-
-            document.body.classList.remove(
-                "modal-open"
-            );
-
-            await loadApplications();
-            await loadStudents();
-            await loadRooms();
-            await loadDashboard();
-
-        } catch (error) {
-
-            console.error(
-                "ADMIT STUDENT ERROR:",
-                error
-            );
-
-            if (message) {
-                message.textContent =
-                    error.message ||
-                    "Student admission failed.";
-            }
-
-        } finally {
-
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent =
-                    "✓ Admit Student";
-            }
-
-        }
-
-    }
 );
 
 /* =========================================================
@@ -12759,3 +12582,20 @@ body: JSON.stringify({
     },
     true
 );
+
+async function testAdmissionEmail() {
+    try {
+        const result = await apiRequest(
+            "/api/applications/test-email",
+            {
+                method: "POST"
+            }
+        );
+
+        alert(result.message);
+
+    } catch (error) {
+        console.error("TEST EMAIL ERROR:", error);
+        alert(error.message);
+    }
+}

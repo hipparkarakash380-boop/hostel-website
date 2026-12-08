@@ -597,6 +597,7 @@ app.get(
                         username,
                         full_name,
                         mobile,
+                        email,
                         course,
                         year,
                         room_number,

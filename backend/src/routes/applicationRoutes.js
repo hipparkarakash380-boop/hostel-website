@@ -2,7 +2,10 @@ const express = require("express");
 const db = require("../config/db");
 const authMiddleware = require("../middleware/authMiddleware");
 const bcrypt = require("bcrypt");
-const { sendAdmissionEmail } = require("../services/emailService");
+const {
+    sendAdmissionEmail,
+    sendTestEmail
+} = require("../services/emailService");
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
@@ -1233,42 +1236,41 @@ const passwordHash =
     );
 
 
-            /* =========================================
-               8. CREATE STUDENT
-            ========================================= */
+/* =========================================
+   8. CREATE STUDENT
+========================================= */
 
-            const [studentResult] =
-                await connection.execute(
-                    `
-                    INSERT INTO students
-                    (
-                        username,
-                        password_hash,
-                        status,
-                        full_name,
-                        mobile,
-                        course,
-                        year,
-                        room_number,
-                        admission_date
-                    )
-                    VALUES
-                    (?, ?, 'active', ?, ?, ?, ?, ?, ?)
-                    `,
-                    [
-                        username,
-                        passwordHash,
-                        application.student_name,
-                        application.mobile ||
-                            null,
-                        application.course ||
-                            null,
-                        application.year ||
-                            null,
-                        room_number,
-                        admission_date
-                    ]
-                );
+const [studentResult] =
+    await connection.execute(
+        `
+        INSERT INTO students
+        (
+            username,
+            password_hash,
+            status,
+            full_name,
+            mobile,
+            email,
+            course,
+            year,
+            room_number,
+            admission_date
+        )
+        VALUES
+        (?, ?, 'active', ?, ?, ?, ?, ?, ?, ?)
+        `,
+        [
+            username,
+            passwordHash,
+            application.student_name,
+            application.mobile || null,
+            application.email || null,
+            application.course || null,
+            application.year || null,
+            room_number,
+            admission_date
+        ]
+    );
 
             const studentId =
                 studentResult.insertId;
@@ -1311,14 +1313,15 @@ console.log("ADMISSION EMAIL CHECK:", application.email ? "EMAIL FOUND" : "EMAIL
 
 if (application.email) {
 
-    emailNotification = await sendAdmissionEmail({
-        email: application.email,
-        student_name: application.student_name,
-        application_code: application.application_code,
-        room_number: room_number,
-        admission_date: admission_date
-    });
-
+   emailNotification = await sendAdmissionEmail({
+    email: application.email,
+    student_name: application.student_name,
+    application_code: application.application_code,
+    room_number: room_number,
+    admission_date: admission_date,
+    username: username,
+    temporaryPassword: temporaryPassword
+});
 }
 
             /* =========================================
@@ -1367,6 +1370,102 @@ if (application.email) {
 
     }
 );
+
+// =========================================
+// TEST ADMISSION EMAIL
+// =========================================
+
+router.post("/test-email", authMiddleware, async (req, res) => {
+    try {
+        const result = await sendTestEmail(
+            process.env.EMAIL_USER
+        );
+
+        return res.status(result.success ? 200 : 500).json(result);
+
+    } catch (error) {
+        console.error("Test email route error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Test email failed."
+        });
+    }
+});
+
+// =========================================
+// RESEND ADMISSION EMAIL
+// =========================================
+
+router.post("/:id/resend-admission-email", authMiddleware, async (req, res) => {
+    try {
+
+        const applicationId = req.params.id;
+
+        const [rows] = await db.execute(
+            `
+            SELECT
+                a.application_code,
+                a.student_name,
+                a.email,
+                a.status,
+                s.username,
+                s.room_number,
+                s.admission_date
+            FROM applications a
+            INNER JOIN students s
+                ON s.id = a.admitted_student_id
+            WHERE a.id = ?
+            LIMIT 1
+            `,
+            [applicationId]
+        );
+
+        if (!rows.length) {
+            return res.status(404).json({
+                success: false,
+                message: "Admitted student not found."
+            });
+        }
+
+        const student = rows[0];
+
+        if (student.status !== "Admitted") {
+            return res.status(400).json({
+                success: false,
+                message: "Student is not admitted."
+            });
+        }
+
+        if (!student.email) {
+            return res.status(400).json({
+                success: false,
+                message: "Student email address not available."
+            });
+        }
+
+        const result = await sendAdmissionEmail({
+            email: student.email,
+            student_name: student.student_name,
+            application_code: student.application_code,
+            username: student.username,
+            room_number: student.room_number,
+            admission_date: student.admission_date
+        });
+
+        return res.status(result.success ? 200 : 500).json(result);
+
+    } catch (error) {
+
+        console.error("Resend admission email error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Admission email could not be resent."
+        });
+
+    }
+});
 
 
 module.exports = router;
