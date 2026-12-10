@@ -23,6 +23,7 @@ const studentDocumentRoutes =
 console.log("ROOM ROUTES LOADED:", typeof roomRoutes);
 
 const app = express();
+app.set("trust proxy", 1);
 
 const PORT = process.env.PORT || 7000;
 
