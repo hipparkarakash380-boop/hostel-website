@@ -4,6 +4,7 @@ const cors = require("cors");
 const rateLimit = require("express-rate-limit");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 require("dotenv").config();
 const db = require("./config/db");
 const adminRoutes = require("./routes/adminRoutes");
@@ -61,6 +62,28 @@ app.get("/", (req, res) => {
     res.json({
         success: true,
         message: "Dr. Babasaheb Ambedkar Government Boys Hostel Backend is running!"
+    });
+});
+
+// TEMPORARY CLOUDINARY DIAGNOSTIC
+app.get("/api/admin/cloudinary-check", authMiddleware, (req, res) => {
+    const secret = process.env.CLOUDINARY_API_SECRET;
+
+    if (!secret) {
+        return res.status(500).json({
+            success: false,
+            message: "Cloudinary secret missing"
+        });
+    }
+
+    const fingerprint = crypto
+        .createHash("sha256")
+        .update(secret)
+        .digest("hex");
+
+    res.json({
+        success: true,
+        fingerprint
     });
 });
 
