@@ -1,10 +1,28 @@
-
+# Dependencies
 node_modules/
+backend/node_modules/
+
+# Environment files
 .env
 .env.*
 !.env.example
 backend/.env
-backend/node_modules/
+
+# Uploads
 backend/uploads/
+
+# Logs
 *.log
 
+# OS files
+.DS_Store
+Thumbs.db
+
+# SSL certificates
+backend/ca.pem
+*.pem
+# Temporary diagnostic scripts
+backend/check-cloudinary.js
+backend/test-render-connection.js
+backend/add-student-email-column.js
+backend/migrate-document-33.js

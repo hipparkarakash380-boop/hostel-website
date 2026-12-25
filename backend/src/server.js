@@ -65,27 +65,6 @@ app.get("/", (req, res) => {
     });
 });
 
-// TEMPORARY CLOUDINARY DIAGNOSTIC
-app.get("/api/admin/cloudinary-check", authMiddleware, (req, res) => {
-    const secret = process.env.CLOUDINARY_API_SECRET;
-
-    if (!secret) {
-        return res.status(500).json({
-            success: false,
-            message: "Cloudinary secret missing"
-        });
-    }
-
-    const fingerprint = crypto
-        .createHash("sha256")
-        .update(secret)
-        .digest("hex");
-
-    res.json({
-        success: true,
-        fingerprint
-    });
-});
 
 // Admin routes
 app.use("/api/admin", adminRoutes);
